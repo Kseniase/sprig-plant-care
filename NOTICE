@@ -1,0 +1,13 @@
+Sprig
+Copyright 2026 Sprig contributors
+
+Sprig includes a modified DINOv2-based houseplant recognition model.
+DINOv2 code and model weights are copyright Meta Platforms, Inc. and affiliates.
+The plant recognition head comes from Verdant Plant Model v1.2 by m3r1al.
+The scene head comes from DINOv2's ViT-S/14 ADE20K classifier.
+The additional visible-damage classifier uses fitting data from LeafNet75.
+
+See app/public/licenses/vision.txt in the source or licenses/vision.txt in
+the built app for upstream links, revisions, modifications and attribution.
+The built app includes the licenses of its runtime libraries and fonts
+in the licenses directory.

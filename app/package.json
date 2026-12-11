@@ -1,0 +1,41 @@
+{
+  "name": "sprig-plant-care",
+  "version": "2.0.0",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "dev": "node scripts/serve.mjs",
+    "ios": "npm run build && node ../iPhone/sync-web.mjs",
+    "start": "npm run build && npm run dev"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "lucide-react": "^1.88.0",
+    "onnxruntime-web": "1.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.25.12",
+    "typescript": "5.9"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kseniase/sprig-plant-care.git",
+    "directory": "app"
+  }
+}

@@ -1,0 +1,38 @@
+# Dependencies, generated builds and local tests
+node_modules/
+app/dist/
+iPhone/Sprig/Garden/
+qa/screens/
+qa/reports/
+qa/validation/
+coverage/
+*.log
+*.tsbuildinfo
+playwright-report/
+test-results/
+releases/
+
+# Optional model export and fitting
+.model-cache/
+.venv/
+__pycache__/
+*.pyc
+*.npz
+*.parquet
+
+# Per-developer and hosting files
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.xcarchive
+*.mobileprovision
+*.p12
+.env
+.env.*
+.openai/
+.vscode/
+
+# Local garden backups
+Sprig-????-??-??.json
+*.ics

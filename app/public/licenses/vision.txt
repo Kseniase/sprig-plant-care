@@ -1,0 +1,41 @@
+Sprig 2.0 • On-device photo analysis
+-------------------------------------
+
+Sprig's modified recognition graph, sprig.onnx, includes the following work
+under the Apache License, Version 2.0. A copy accompanies this file in
+Apache-2.0.txt.
+
+DINOv2 ViT-S/14 and the ADE20K linear segmentation head
+Copyright (c) Meta Platforms, Inc. and affiliates.
+https://github.com/facebookresearch/dinov2
+https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_ade20k_linear_head.pth
+
+Verdant Plant Model, species head v1.2 (INT8), by m3r1al
+https://huggingface.co/m3r1al/verdant-plant-model
+Revision 239d591ffc13815a054492d3924966a76740dc01
+species_dinov2_v12_int8.onnx
+Original SHA-256 63fc7e20c9c6fd287dfa38322fa27d0f1c4f8cd84cd26c8bbad48685505a933e
+The 110 labels come from the species_head in the accompanying config.json.
+
+Modifications for Sprig
+The build script retains the quantized feature extractor and species output.
+It exposes the 16 by 16 final patch tokens, combines the batch normalization
+and linear classifier of the ADE20K head, and adds a separate patch score
+for visible leaf changes. The graph returns plant-name scores, a scene map,
+and patch scores. Sprig combines these with the colors, shapes and immediate
+surroundings of regions in the original photo. The care plan uses separate
+rules keyed to observations and plant care needs.
+
+Sprig's additional linear classifier was fitted using annotated image pairs
+from LeafNet75, Leaf Disease Segmentation masks, Apache License 2.0.
+https://huggingface.co/datasets/LeafNet75/Leaf-Disease-Segmentation-masks
+Revision 5c9e83204a7ded1f642709269290919023620f8e
+The dataset is omitted from the app. Training and export scripts are in
+scripts/train-spots.py and scripts/build-vision.py in the source project.
+
+ONNX Runtime Web 1.22.0
+Copyright (c) Microsoft Corporation. MIT License.
+https://github.com/microsoft/onnxruntime
+The runtime uses WebAssembly with one thread. Its browser loader is bundled
+into the local worker for the web and file-backed iPhone app. See
+onnxruntime.txt and onnxruntime-notices.txt for license and other notices.
