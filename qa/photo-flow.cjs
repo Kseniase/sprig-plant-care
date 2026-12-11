@@ -27,13 +27,16 @@ async function test(kind, desktop = false) {
   const p = n => page.getByRole('button', { name: n, exact: typeof n === 'string' })
   const click = async n => p(n).first().click()
   const snap = async (label, axe = true) => {
-    await page.evaluate(() => document.fonts.ready)
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await Promise.all(Array.from(document.images, img => img.decode().catch(() => {})))
+    })
     await page.waitForTimeout(230)
     assert(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
       label + ' overflow',
     )
-    await page.screenshot({ path: 'screens/' + tag + '-' + label + '.png' })
+    await page.screenshot({ path: 'screens/' + tag + '-' + label + '.png', animations: 'disabled' })
     checks.push(label)
     if (axe && process.env.AXE === '1') {
       const results = await new AxeBuilder({ page })
@@ -195,11 +198,12 @@ async function test(kind, desktop = false) {
     await page.getByText('Watch the next leaf', { exact: true }).waitFor()
     await snap('baseline')
     assert.deepEqual(errors, [])
+    assert.deepEqual(access, [])
     console.log(tag, 'PASS', checks.join(', '), 'a11y', access.length, 'network violations', errors.length)
-    assert.equal(access.length, 0)
   } catch (e) {
     await page.screenshot({ path: 'screens/' + tag + '-error.png' })
-    console.error(tag, 'Last:', checks.at(-1), e.message.slice(0, 630))
+    console.error(tag, 'Last:', checks.at(-1), e.message)
+    if (access.length) console.error('Accessibility findings', JSON.stringify(access, null, 2))
     process.exitCode = 1
   } finally {
     await fs.writeFile(

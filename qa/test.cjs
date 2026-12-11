@@ -18,19 +18,27 @@ async function run() {
         ['resume.cjs'],
         ['offline.cjs'],
       ]
+  const failures = []
   const server = await preview()
   try {
-    for (const args of tests)
-      await new Promise((resolve, reject) => {
-        const child = spawn(process.execPath, args, {
-          stdio: 'inherit',
-          env: { ...process.env, SPRIG_URL: server.address },
+    for (const args of tests) {
+      try {
+        await new Promise((resolve, reject) => {
+          const child = spawn(process.execPath, args, {
+            stdio: 'inherit',
+            env: { ...process.env, SPRIG_URL: server.address },
+          })
+          child.on('error', reject)
+          child.on('exit', (code, signal) =>
+            code === 0 ? resolve() : reject(new Error(args.join(' ') + ' exited with ' + (signal || code))),
+          )
         })
-        child.on('error', reject)
-        child.on('exit', (code, signal) =>
-          code === 0 ? resolve() : reject(new Error(args.join(' ') + ' exited with ' + (signal || code))),
-        )
-      })
+      } catch (error) {
+        console.error(error.message)
+        failures.push(args.join(' '))
+      }
+    }
+    if (failures.length) throw new Error('Checks failed: ' + failures.join(', '))
   } finally {
     await server.stop()
   }

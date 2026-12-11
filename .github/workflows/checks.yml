@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   web:
@@ -37,6 +37,16 @@ jobs:
       - run: npm --prefix qa test
         env:
           AXE: "1"
+      - name: Save failure reports and screenshots of the test fixtures
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-test-diagnostics
+          path: |
+            qa/reports/*
+            qa/screens/*.png
+          if-no-files-found: ignore
+          retention-days: 3
 
   ios:
     name: iPhone simulator build
