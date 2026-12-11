@@ -19,7 +19,7 @@ On Linux, use `npx playwright install --with-deps chromium webkit` to install re
 
 - `vision-engine.cjs` runs the model in both engines and checks all three outputs.
 - `photo-flow.cjs` exercises both file inputs, markers and zoom, name correction, soil changes, retakes, saving and comparisons. It checks that no photo is posted to a server.
-- `flow.cjs` covers manual observations, care plans, the journal, calendar exports and backup restoration.
+- `flow.cjs` covers manual observations, care plans, the journal, calendar exports and backup restoration. WebKit simulates the Web Share API and checks each shared file. Chromium exercises direct downloads. Set `DOWNLOAD=1` to check downloads in both engines.
 - `resume.cjs` reloads a partially completed checkup and verifies scheduling.
 - `offline.cjs` shuts down its preview server, processes a photo offline and opens the saved result in a new tab.
 

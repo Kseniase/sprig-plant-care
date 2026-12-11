@@ -24,13 +24,18 @@ async function run(kind, device = 'phone') {
   const sharing = kind === 'webkit' && !process.env.DOWNLOAD
   if (sharing)
     await page.addInitScript(() => {
+      // Linux WebKit can lack Web Share. Model the complete iPhone capability
+      // so this flow exercises sharing while the desktop flow tests downloads.
+      Object.defineProperty(navigator, 'canShare', {
+        value: ({ files }) => files?.length === 1 && files[0] instanceof File,
+      })
       Object.defineProperty(navigator, 'share', {
         value: async ({ files }) => {
           window.__shared = { name: files[0].name, type: files[0].type, data: await files[0].text() }
         },
       })
     })
-  if (process.env.DOWNLOAD)
+  else
     await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }))
   const getFile = async (button, suffix) => {
     if (!sharing) {
@@ -45,6 +50,7 @@ async function run(kind, device = 'phone') {
     await page.waitForFunction(() => !!window.__shared)
     const f = await page.evaluate(() => window.__shared)
     assert.ok(f.name.endsWith(suffix))
+    assert.equal(f.type, suffix === '.ics' ? 'text/calendar' : 'application/json')
     return f.data
   }
   page.setDefaultTimeout(18000)

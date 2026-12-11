@@ -14,3 +14,7 @@ For a care recommendation, link a university extension or equivalent horticultur
 For a model change, describe the data source, license, evaluation split and changed outputs. Update the export script, model documentation, notices and regression cases together. The [model guide](docs/model.md) explains the pipeline.
 
 Contributions are submitted under the project's [Apache 2.0 license](LICENSE).
+
+## Rebuild the release downloads
+
+From a Git checkout, run `python3 scripts/package-release.py` with Python 3.10 or newer, Node.js and npm. It builds the current commit in a temporary directory, checks the code and model bytes, and writes the web ZIP, Xcode source ZIP and SHA-256 checksums to `releases/`. Local changes are excluded. On macOS or Linux you can check downloaded archives with `shasum -a 256 -c SHA256SUMS.txt` in the download directory.
