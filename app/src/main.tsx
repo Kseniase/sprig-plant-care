@@ -22,6 +22,7 @@ import './styles.css'
 import './forms.css'
 import './adaptive.css'
 import './camera.css'
+import './review.css'
 
 const readPath = () => window.location.hash.slice(1) || 'home'
 function App() {
@@ -282,7 +283,40 @@ function App() {
 }
 createRoot(document.getElementById('app')!).render(<App />)
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !native()) {
+  let pendingUpdate = false
+  const refreshHome = () => {
+    if (
+      !pendingUpdate ||
+      document.hidden ||
+      (location.hash && location.hash !== '#home') ||
+      document.querySelector('dialog[open]') ||
+      document.activeElement?.matches('input,textarea,select')
+    )
+      return
+    pendingUpdate = false
+    location.reload()
+  }
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data?.type !== 'sprig-updated') return
+    pendingUpdate = true
+    refreshHome()
+  })
+  document.addEventListener('visibilitychange', refreshHome)
+  window.addEventListener('hashchange', refreshHome)
   window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {})
+    void navigator.serviceWorker
+      .register('./sw.js', { scope: './', updateViaCache: 'none' })
+      .then(registration => {
+        // An iPhone can resume the same standalone window for days.
+        let lastCheck = Date.now()
+        function checkForUpdates() {
+          if (document.hidden || !navigator.onLine || Date.now() - lastCheck < 15 * 60 * 1000) return
+          lastCheck = Date.now()
+          void registration.update().catch(() => {})
+        }
+        document.addEventListener('visibilitychange', checkForUpdates)
+        window.addEventListener('online', checkForUpdates)
+      })
+      .catch(() => {})
   })
 }

@@ -1,4 +1,4 @@
-Sprig 2.0 • On-device photo analysis
+Sprig 2.1 • On-device photo analysis
 -------------------------------------
 
 Sprig's modified recognition graph, sprig.onnx, includes the following work
@@ -22,7 +22,7 @@ The build script retains the quantized feature extractor and species output.
 It exposes the 16 by 16 final patch tokens, combines the batch normalization
 and linear classifier of the ADE20K head, and adds a separate patch score
 for visible leaf changes. The graph returns plant-name scores, a scene map,
-and patch scores. Sprig combines these with the colors, shapes and immediate
+patch scores, reference similarities, class rankings and neighbor votes. Sprig combines these with the colors, shapes and immediate
 surroundings of regions in the original photo. The care plan uses separate
 rules keyed to observations and plant care needs.
 
@@ -32,6 +32,18 @@ https://huggingface.co/datasets/LeafNet75/Leaf-Disease-Segmentation-masks
 Revision 5c9e83204a7ded1f642709269290919023620f8e
 The dataset is omitted from the app. Training and export scripts are in
 scripts/train-spots.py and scripts/build-vision.py in the source project.
+
+Reference matcher and field guide
+Sprig uses iNaturalist Licensed Observation Images accessed on 2026-12-14.
+https://registry.opendata.aws/inaturalist-open-data/
+Individual credits, license labels and source links are in references.csv.
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+The reference fitting script resizes and crops 4,943 small photos, extracts
+feature vectors from two views, fits a linear ranking model and creates a
+compressed index. The graph includes the fitted weights and descriptors.
+The guide uses 153 unmodified CC0 thumbnails. The other source images are
+omitted. See scripts/train-reference.py and specimens/index.json in source.
 
 ONNX Runtime Web 1.22.0
 Copyright (c) Microsoft Corporation. MIT License.

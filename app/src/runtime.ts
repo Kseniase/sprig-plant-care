@@ -75,6 +75,13 @@ export async function infer(data: Float32Array, progress: Progress) {
       logits: new Float32Array(result.logits.data as Float32Array),
       scene: new Float32Array(result.scene.data as Float32Array),
       damage: new Float32Array(result.damage.data as Float32Array),
+      ...(result.ranking
+        ? {
+            ranking: new Float32Array(result.ranking.data as Float32Array),
+            similarity: new Float32Array(result.similarity.data as Float32Array),
+            neighbors: new Float32Array(result.neighbors.data as Float32Array),
+          }
+        : {}),
     }
     input.dispose()
     for (const tensor of Object.values(result)) tensor.dispose()
@@ -98,7 +105,10 @@ if (typeof document === 'undefined') {
     const { data, id } = e.data
     try {
       const result = await infer(data, step => api.postMessage({ id, step }))
-      api.postMessage({ id, result }, [result.logits.buffer, result.scene.buffer, result.damage.buffer])
+      api.postMessage(
+        { id, result },
+        Object.values(result).map(x => x.buffer),
+      )
     } catch (e) {
       api.postMessage({ id, error: e instanceof Error ? e.message : 'The plant model did not load.' })
     }

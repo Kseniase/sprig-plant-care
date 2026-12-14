@@ -4,3 +4,5 @@
 *.png binary
 *.wasm binary
 *.woff2 binary
+*.jpg binary
+*.npz binary

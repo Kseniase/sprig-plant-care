@@ -6,6 +6,10 @@ DINOv2 code and model weights are copyright Meta Platforms, Inc. and affiliates.
 The plant recognition head comes from Verdant Plant Model v1.2 by m3r1al.
 The scene head comes from DINOv2's ViT-S/14 ADE20K classifier.
 The additional visible-damage classifier uses fitting data from LeafNet75.
+The reference matcher uses iNaturalist Licensed Observation Images, accessed
+on 2026-12-14. See app/public/licenses/references.csv in the source or
+licenses/references.csv in the built app for individual credits, original
+photo links and CC0 or CC BY 4.0 licenses. The guide includes CC0 photos.
 
 See app/public/licenses/vision.txt in the source or licenses/vision.txt in
 the built app for upstream links, revisions, modifications and attribution.

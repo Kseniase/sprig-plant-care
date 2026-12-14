@@ -38,11 +38,21 @@ const base = process.env.SPRIG_URL || 'http://127.0.0.1:4397/'
             clearTimeout(timer)
             worker.terminate()
             if (e.data.error) return reject(new Error(e.data.error))
-            const { logits, scene, damage } = e.data.result
+            const { logits, scene, damage, ranking, similarity, neighbors } = e.data.result
             resolve({
               ms: Math.round(performance.now() - begin),
               winner: logits.indexOf(Math.max(...logits)),
-              sizes: [logits.length, scene.length, damage.length],
+              sizes: [
+                logits.length,
+                scene.length,
+                damage.length,
+                ranking.length,
+                similarity.length,
+                neighbors.length,
+              ],
+              valid: [ranking, similarity, neighbors].every(
+                array => array.every(Number.isFinite) && array.some(v => v > 0),
+              ),
               top: Math.max(...damage),
             })
           }
@@ -50,7 +60,8 @@ const base = process.env.SPRIG_URL || 'http://127.0.0.1:4397/'
         })
       })
       console.log(engine.name(), res)
-      assert.equal(res.sizes.toString(), '110,38400,256')
+      assert.equal(res.sizes.toString(), '110,38400,256,168,168,4943')
+      assert(res.valid)
       assert([37, 84, 89].includes(res.winner))
       assert(res.top > 0.85)
     } finally {

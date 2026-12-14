@@ -1,3 +1,4 @@
+import { confirmed } from './evidence.ts'
 import { isSpecialist } from './identity.ts'
 import { speciesById, type Answers, type Source, type Clue, type Sign } from './garden.ts'
 
@@ -27,7 +28,9 @@ const act = (key: string, title: string, detail: string): Action => ({ key, titl
 
 export function diagnose(a: Answers): Finding {
   const p = speciesById(a.species)
-  const has = (s: Sign) => a.signs.includes(s)
+  const verified = confirmed(a)
+  const has = (s: Sign) => verified.includes(s)
+  const tentative = a.unconfirmed?.length && !verified.length
   const clue = (s: Clue) => a.clues.includes(s)
   const through = p.waterGroup === 'through',
     bark = p.waterGroup === 'bark',
@@ -35,13 +38,25 @@ export function diagnose(a: Answers): Finding {
   const wet = a.moisture === 'wet',
     dry = a.moisture === 'dry',
     unknown = a.moisture === 'unsure'
-  const direct = a.light === 'direct',
-    dim = a.light === 'low'
+  const dim = a.light === 'low'
   const sunLover = ['jade', 'echeveria', 'aloe', 'cactus'].includes(p.id)
   const soft = has('soft'),
     leafRisk = clue('spread')
   const insect = ['webs', 'cotton', 'bumps', 'silver', 'sticky'].some(k => clue(k as Clue))
-  const pests = insect || (has('pests') && !clue('flies'))
+  const dew =
+    p.id === 'id-sundew' &&
+    clue('sticky') &&
+    !['webs', 'cotton', 'bumps', 'silver'].some(k => clue(k as Clue))
+  const pests = (insect && !dew) || (has('pests') && !clue('flies') && !dew)
+  const onlyOld =
+    clue('aged') &&
+    (has('yellow') || has('drop')) &&
+    !has('droop') &&
+    !has('soft') &&
+    !clue('many') &&
+    !clue('young') &&
+    !clue('shrivel')
+  const noDamage = !verified.length && !a.clues.some(k => !['recent', 'persistent'].includes(k))
   const noHole = a.drain === 'no'
   const risks: Cause[] = []
   function add(
@@ -121,28 +136,96 @@ export function diagnose(a: Answers): Finding {
           ? 'If the full pot is dry, the base is firm and the plant is actively growing, wet the mix evenly and drain completely. A resting desert cactus may need longer.'
           : 'If the pot is light and the mix has dried, pour slowly across the mix until water runs out. Use several passes if it runs down the sides. Empty the saucer.'),
   )
-  if (isSpecialist(p.id) && !soft && !pests && !leafRisk) {
+  if (isSpecialist(p.id)) {
+    const air = p.id === 'id-air-plant-tillandsia'
+    const stones = p.id === 'id-lithops'
+    const risk = soft || pests || leafRisk || clue('powder')
+    const explain = soft
+      ? air
+        ? 'A soft, dark center can follow water trapped between the leaves. Check the base today.'
+        : 'Softening at the growing point needs attention. Firm older leaves changing color are a different sign.'
+      : pests
+        ? 'Look for moving insects or attached clusters on new growth. Check neighboring plants too.'
+        : leafRisk || clue('powder')
+          ? 'New or spreading patches need a closer look. Compare healthy tissue and affected areas in daylight.'
+          : dew
+            ? 'Sundews make sticky droplets to catch insects. Evenly spaced beads at the ends of the hairs are a normal part of the trap.'
+            : p.tip
     return {
-      key: 'specialist',
-      title: 'Check the needs of this plant',
-      urgent: false,
-      days: Math.min(4, p.interval),
-      why: p.tip,
-      watch: 'Compare the newest growth with today’s photo. Watch for spreading marks or a soft base.',
+      key: soft
+        ? 'specialist-base'
+        : pests
+          ? 'specialist-pest'
+          : leafRisk || clue('powder')
+            ? 'specialist-spots'
+            : 'specialist',
+      title: soft
+        ? 'Check the base today'
+        : pests
+          ? 'Check for visible pests'
+          : leafRisk || clue('powder')
+            ? 'Keep the plant separate'
+            : dew
+              ? 'Sticky droplets can be normal'
+              : 'Check the needs of this plant',
+      urgent: risk,
+      days: risk ? 1 : Math.min(4, p.interval),
+      why: explain,
+      watch: risk
+        ? 'If softness spreads or new tissue declines, ask a plant clinic to examine the plant.'
+        : 'Compare the newest growth with today’s photo. Watch for spreading marks or a soft base.',
       steps: [
-        act('specific', 'Check moisture', p.water),
-        act('light', 'Check light and airflow', p.light),
+        ...(risk
+          ? [
+              separate,
+              act(
+                'look',
+                'Check the affected area',
+                air
+                  ? 'Let trapped water drain out and allow air to move around the base. Look for a firm center.'
+                  : stones
+                    ? 'Check whether the new pair is firm. Leave the old leaves to dry naturally.'
+                    : 'Examine the growing point and undersides in bright light. Leave sticky traps and sensitive hairs intact.',
+              ),
+            ]
+          : []),
         act(
-          'look',
-          'Inspect the damaged area',
-          'Look at both sides of the affected leaf and check whether the mark is getting larger.',
+          'specific',
+          air ? 'Dry between the leaves' : stones ? 'Check the leaf cycle' : 'Check its water source',
+          p.water,
         ),
+        act('light', 'Check light and airflow', p.light),
       ],
-      references: [p.source, 'overview'],
+      references: [p.source, pests ? 'insects' : leafRisk ? 'leaf' : 'overview'],
       related: [],
     }
   }
-  if (!a.signs.length && !a.clues.length && !wet && !dry && !noHole && !dim) {
+  if (tentative && !a.clues.length && !wet && !noHole) {
+    return {
+      key: 'verify',
+      title: 'Is the mark new?',
+      urgent: false,
+      days: 2,
+      why: 'The photo shows a possible color change. Compare that area with another leaf before changing your routine. The same pattern on healthy leaves can be natural.',
+      watch:
+        'Check the same area in daylight. Look for an expanding patch, new spots or a change in firmness.',
+      steps: [
+        act(
+          'compare',
+          'Compare two leaves',
+          'Look for the same pattern on the newest fully open leaf. Check the underside for raised bumps, webbing or tiny moving specks.',
+        ),
+        dry
+          ? act('routine', 'Check whether it’s due for water', p.water)
+          : a.moisture === 'damp'
+            ? act('damp', 'Wait before watering', p.water)
+            : measure,
+      ],
+      references: ['overview', p.source],
+      related: [],
+    }
+  }
+  if (noDamage && !wet && !noHole && !dim) {
     return {
       key: 'baseline',
       title: 'Watch the next leaf',
@@ -150,7 +233,11 @@ export function diagnose(a: Answers): Finding {
       days: Math.min(5, p.interval),
       why: 'This photo gives you a starting point. If the plant is wilting, curling or losing leaves, add that change to narrow down the cause.',
       steps: [
-        a.moisture === 'damp' ? act('damp', 'Hold off on watering', p.water) : measure,
+        dry
+          ? act('routine', 'Follow its usual dry-down', p.water)
+          : a.moisture === 'damp'
+            ? act('damp', 'Hold off on watering', p.water)
+            : measure,
         act(
           'back',
           'Check the undersides',
@@ -181,10 +268,29 @@ export function diagnose(a: Answers): Finding {
       inspect,
       replant,
     )
+  } else if (
+    wet &&
+    !noHole &&
+    !clue('persistent') &&
+    ((clue('recent') && !clue('after')) || noDamage || onlyOld)
+  ) {
+    add(
+      'draining',
+      onlyOld ? 40 : 53,
+      'Check how the pot drains',
+      clue('recent')
+        ? 'Freshly watered mix can feel heavy. How long it takes to drain and become lighter matters more than one wet reading.'
+        : 'One wet reading does not show how long the roots have been wet. Check whether the pot drains and becomes lighter.',
+      'Lift the pot tomorrow. Check the roots if it stays heavy and the plant begins wilting.',
+      1,
+      'water',
+      drain,
+      wetPause,
+    )
   } else if (wet) {
     add(
       'wet',
-      has('droop') || has('drop') || has('yellow') || noHole ? 88 : 70,
+      has('droop') || has('drop') || has('yellow') || noHole || clue('persistent') ? 88 : 70,
       'Roots may be staying too wet',
       (has('droop') ? 'A plant can wilt in wet soil. ' : '') +
         'When the mix stays saturated, roots have trouble getting oxygen. Check drainage and root firmness before adding water.',
@@ -203,6 +309,45 @@ export function diagnose(a: Answers): Finding {
             ),
           ]
         : []),
+    )
+  }
+  if (clue('after') && !soft && !dry && !clue('persistent') && !noHole && has('droop')) {
+    add(
+      'root-check',
+      90,
+      'Wilting after watering',
+      'The leaves are still limp after a drink. Water may have run around a dry center, or stressed roots may be unable to absorb it.',
+      'Check for a lighter pot and firmer leaves tomorrow. If the base softens, inspect the roots today.',
+      1,
+      'roots',
+      act(
+        'core',
+        'Check the middle of the pot',
+        'Feel the mix inside the root ball and near the edge. Water running straight through can leave a dry core. Avoid another drink while the center is wet.',
+      ),
+      drain,
+      act(
+        'firm',
+        'Check for firm roots',
+        'If wilting persists with damp mix, look for firm roots. Soft, collapsing roots call for a root check.',
+      ),
+    )
+  }
+  if (clue('powder')) {
+    add(
+      'mildew',
+      94,
+      'Check for powdery mildew',
+      'A new, flour-like coating that spreads across a leaf can indicate powdery mildew. Cottony clumps at leaf joints point more toward mealybugs.',
+      'Check nearby leaves for new powdery patches and photograph the same area again.',
+      2,
+      'mildew',
+      separate,
+      act(
+        'airspace',
+        'Improve air circulation',
+        'Move crowded leaves apart. Water the mix when needed and avoid misting affected leaves. Compare the coating with natural silver markings or dried water spots.',
+      ),
     )
   }
   if (leafRisk) {
@@ -255,12 +400,15 @@ export function diagnose(a: Answers): Finding {
         'Sticky residue can be left by aphids, mealybugs or scale. Look under leaves and along stems.',
       ],
     ] as const
-    const hits = matches.filter(([key]) => clue(key))
+    // Honeydew corroborates both soft scale and mealybugs. It isn't a second pest.
+    const hits = matches.filter(
+      ([key]) => clue(key) && !(key === 'sticky' && (clue('cotton') || clue('bumps'))),
+    )
     const main = hits[0]
     add(
       'pests',
       95,
-      hits.length > 1 ? 'Check for several pests' : (main?.[1] ?? 'A possible pest problem'),
+      hits.length > 1 ? 'Compare the pest signs' : (main?.[1] ?? 'A possible pest problem'),
       hits.length
         ? hits.map(x => x[2]).join(' ')
         : 'Insects and fine webbing can be hard to see on top of a leaf. The undersides and tender shoots are the best places to check.',
@@ -276,7 +424,7 @@ export function diagnose(a: Answers): Finding {
       act(
         'clean',
         'Remove visible pests',
-        leafRisk
+        leafRisk || clue('powder')
           ? 'Gently lift off visible insects without wetting spotted leaves. Clean your hands and tools before checking other plants.'
           : 'Gently lift away visible insects. On sturdy, smooth leaves, wipe both sides with a fresh damp cloth. Recheck new growth in a few days.',
       ),
@@ -298,8 +446,8 @@ export function diagnose(a: Answers): Finding {
       ),
     )
   }
-  if (dry && !soft) {
-    const thirsty = has('droop') || has('curl') || has('brown') || has('drop')
+  if (dry && !soft && !onlyOld && !noDamage) {
+    const thirsty = has('droop') || has('curl') || clue('crisp') || clue('shrivel') || has('drop')
     add(
       'dry',
       thirsty ? (through ? 74 : 85) : 50,
@@ -317,10 +465,10 @@ export function diagnose(a: Answers): Finding {
       'water',
       ...(noHole ? [holes] : []),
       ...(through || bark ? [measure] : []),
-      water,
+      ...(thirsty || even || bark ? [water] : [act('routine', 'Check the usual watering cue', p.water)]),
     )
   }
-  if (noHole && !soft && !wet && !dry) {
+  if (noHole && !soft && !wet && (!dry || onlyOld || noDamage)) {
     add(
       'drain',
       76,
@@ -333,11 +481,11 @@ export function diagnose(a: Answers): Finding {
       measure,
     )
   }
-  const sun = clue('bleach') || (direct && !sunLover && (has('spots') || has('brown') || has('curl')))
+  const sun = clue('bleach')
   if (sun && !leafRisk) {
     add(
       'sun',
-      clue('bleach') ? 89 : 73,
+      89,
       'Possible sun scorch',
       'Pale, dry damage facing the window can appear after intense sun, especially after a change of location.',
       'Old patches will remain. Check whether new leaves stay evenly colored and the damaged areas stop expanding.',
@@ -368,14 +516,20 @@ export function diagnose(a: Answers): Finding {
       ),
     )
   }
-  if (has('brown') || clue('salt')) {
+  if ((has('brown') && !clue('stable') && !leafRisk && !sun) || clue('salt') || clue('crisp')) {
     add(
       'tips',
-      clue('salt') ? 78 : 44,
-      clue('salt') ? 'Possible mineral buildup' : 'Dry or stressed leaf tips',
+      clue('salt') ? 78 : clue('crisp') ? 69 : 44,
+      clue('salt')
+        ? 'Possible mineral buildup'
+        : clue('crisp')
+          ? 'Dry or stressed leaf tips'
+          : 'Check the brown area',
       clue('salt')
         ? 'A crust on the pot alongside damaged foliage can signal a buildup of minerals or fertilizer salts.'
-        : 'Uneven moisture, hot dry air and dissolved minerals can all damage leaf tips.' +
+        : !clue('crisp')
+          ? 'Check whether the edge feels crisp or the patch is inside the leaf. A soft or growing patch needs different care from a dry tip.'
+          : 'Uneven moisture, hot dry air and dissolved minerals can all damage leaf tips.' +
             (['prayer', 'spider', 'id-dracaena-fragrans', 'id-dracaena-marginata'].includes(p.id)
               ? ' This plant can be especially sensitive to minerals in water.'
               : ''),
@@ -389,10 +543,31 @@ export function diagnose(a: Answers): Finding {
       ),
     )
   }
-  if (has('spots') && !sun && !leafRisk) {
+  if (clue('stable') && (has('brown') || has('spots')) && !leafRisk && !sun) {
+    add(
+      'stable-patch',
+      68,
+      'An old, dry patch',
+      'A dry mark that stays the same size can be an old tear or scorch. New growth and changes around the edge tell you more than its color.',
+      'Check the outline against today’s photo. New patches or wet edges call for a fresh check.',
+      3,
+      'environment',
+      act(
+        'compare',
+        'Keep a photo of the edge',
+        'Photograph the same leaf from the same side in similar light. Look for a growing border or additional marks.',
+      ),
+      act(
+        'contact',
+        'Check for local damage',
+        'Look for contact with hot glass, a draft, a rubbing stem or a crease. Keep firm green tissue intact.',
+      ),
+    )
+  }
+  if (has('spots') && !sun && !leafRisk && !clue('stable') && !clue('powder')) {
     add(
       'spots',
-      59,
+      69,
       'Check the pattern of the spots',
       'The location and speed of change help distinguish physical damage from a spreading leaf problem.',
       'Compare with a photo in two days. If spots spread or turn wet, separate the pot and choose “Wet or spreading spots” in a new checkup.',
@@ -405,10 +580,31 @@ export function diagnose(a: Answers): Finding {
       ),
     )
   }
-  if (clue('aged') && (has('yellow') || has('drop')) && !has('droop')) {
+  if (clue('young') && has('yellow')) {
+    add(
+      'veins',
+      82,
+      'Check the pale new growth',
+      'Green veins with pale tissue between them on new leaves can signal poor nutrient uptake. Root stress and the acidity of the mix can affect uptake even when nutrients are present.',
+      'Compare the next fully open leaf. If it is still pale, ask a plant clinic about testing the mix.',
+      4,
+      'environment',
+      act(
+        'veins',
+        'Compare young and mature leaves',
+        'Wait for a newly unfurled leaf to harden. Look for a consistent pattern between the veins on several leaves.',
+      ),
+      act(
+        'uptake',
+        'Check roots and feeding history',
+        'Confirm the pot drains freely. Review recent feeding and the condition of the roots before adding fertilizer.',
+      ),
+    )
+  }
+  if (onlyOld) {
     add(
       'aging',
-      67,
+      75,
       'It may be normal leaf aging',
       'If only one or two of the oldest leaves are fading while new growth looks healthy, the plant may be shedding old foliage.',
       'Look for healthy new growth. If yellowing starts higher on the plant, reassess the moisture and light.',
@@ -456,7 +652,9 @@ export function diagnose(a: Answers): Finding {
   if (unknown && !soft) {
     add(
       'unknown',
-      has('droop') || has('yellow') || has('curl') ? 80 : 36,
+      has('droop') || (has('yellow') && !onlyOld && !clue('young')) || (has('curl') && p.id !== 'prayer')
+        ? 80
+        : 36,
       'Check moisture first',
       'Too much and too little water can look very similar above the soil. Feeling the mix will help decide between them.',
       'Repeat the checkup as soon as you know whether the mix is dry, damp or wet.',
@@ -481,7 +679,24 @@ export function diagnose(a: Answers): Finding {
       ),
     )
   }
-  if (!risks.length || ((has('yellow') || has('curl') || has('droop')) && !unknown && !wet && !dry)) {
+  if (clue('many') && (has('yellow') || has('drop')) && a.moisture === 'damp') {
+    add(
+      'multiple',
+      56,
+      'Check drainage and leaf undersides',
+      'Several leaves are changing at once. Damp mix can be normal, so check how long it stays heavy and look for insects before watering again.',
+      'Photograph the newest affected leaf. If the mix stays wet for days or new leaves start to yellow, check again.',
+      2,
+      'overview',
+      drain,
+      act(
+        'undersides',
+        'Look along the veins',
+        'Check several leaves in daylight. Look for webbing, raised bumps or moving specks. Add any pest signs to the checkup.',
+      ),
+      act('daylight', 'Check recent light changes', p.light),
+    )
+  } else if (!risks.length || ((has('yellow') || has('curl') || has('droop')) && !unknown && !wet && !dry)) {
     const yellow = has('yellow')
     add(
       'review',
@@ -555,7 +770,13 @@ export function diagnose(a: Answers): Finding {
     why: primary.why,
     watch: reminder ? reminder.watch + ' ' + primary.watch : primary.watch,
     days: reminder?.days ?? primary.days,
-    urgent: soft || leafRisk || pests || (wet && has('droop')),
+    urgent:
+      soft ||
+      leafRisk ||
+      pests ||
+      clue('powder') ||
+      (wet && has('droop') && !clue('recent')) ||
+      (has('droop') && clue('after')),
     steps,
     references,
     related,

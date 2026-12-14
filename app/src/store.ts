@@ -1,5 +1,6 @@
 import { clues, drainage, lighting, moisture, knownType, signs, type Answers } from './garden.ts'
-import { validReport, type PhotoReport } from './vision.ts'
+import { validReport, type PhotoReport, type VisualSign } from './vision.ts'
+import { markOptions } from './evidence.ts'
 import { diagnose } from './diagnose.ts'
 export const activities = [
   'Checked soil',
@@ -19,6 +20,7 @@ export type JournalEntry = {
   created: number
   note: string
   photo?: string
+  contextPhoto?: string
   trend?: Trend
   actions: string[]
   answers?: Answers
@@ -106,7 +108,7 @@ export function validDate(s: unknown): s is string {
     localDate(parseDay(s)) === s
   )
 }
-const validPhoto = (s: unknown) =>
+export const validPhoto = (s: unknown) =>
   s === undefined ||
   (typeof s === 'string' && s.length <= 4000000 && /^data:image\/jpeg;base64,[a-zA-Z0-9+/]+={0,2}$/.test(s))
 function strings(a: unknown, values: readonly string[]): a is string[] {
@@ -117,7 +119,7 @@ function strings(a: unknown, values: readonly string[]): a is string[] {
     a.every(i => values.includes(i))
   )
 }
-function validAnswers(a: Answers, photoCheck = false) {
+export function validAnswers(a: Answers, photoCheck = false) {
   return (
     a &&
     knownType(a.species) &&
@@ -126,10 +128,27 @@ function validAnswers(a: Answers, photoCheck = false) {
       signs.map(s => s.id),
     ) &&
     (a.signs.length > 0 || photoCheck) &&
+    (a.unconfirmed === undefined ||
+      (photoCheck &&
+        strings(a.unconfirmed, a.signs) &&
+        a.unconfirmed.every(k => ['yellow', 'brown', 'spots'].includes(k)))) &&
     strings(
       a.clues,
       clues.map(t => t[0]),
     ) &&
+    (a.markClues === undefined ||
+      (photoCheck &&
+        !!a.markClues &&
+        typeof a.markClues === 'object' &&
+        !Array.isArray(a.markClues) &&
+        Object.entries(a.markClues).every(
+          ([sign, key]) =>
+            Object.hasOwn(markOptions, sign) &&
+            a.signs.includes(sign as VisualSign) &&
+            !a.unconfirmed?.includes(sign as VisualSign) &&
+            markOptions[sign as VisualSign].includes(key) &&
+            a.clues.includes(key),
+        ))) &&
     moisture.some(t => t[0] === a.moisture) &&
     lighting.some(t => t[0] === a.light) &&
     drainage.some(t => t[0] === a.drain)
@@ -181,6 +200,8 @@ export function parseBackup(raw: string): Garden {
           !validTime(e.created) ||
           !str(e.note, 4000) ||
           !validPhoto(e.photo) ||
+          !validPhoto(e.contextPhoto) ||
+          (e.contextPhoto !== undefined && (!e.photo || !e.report)) ||
           (e.trend !== undefined && !states.includes(e.trend)) ||
           !strings(e.actions, activities) ||
           (e.report !== undefined && (!e.photo || !e.answers || !validReport(e.report))) ||

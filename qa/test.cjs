@@ -13,6 +13,8 @@ async function run() {
         ['vision-engine.cjs'],
         ['photo-flow.cjs', 'webkit', 'phone'],
         ['photo-flow.cjs', 'chromium', 'desktop'],
+        ['accuracy.cjs', 'webkit'],
+        ['accuracy.cjs', 'chromium'],
         ['flow.cjs', 'webkit', 'phone'],
         ['flow.cjs', 'chromium', 'desktop'],
         ['resume.cjs'],

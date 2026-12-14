@@ -10,25 +10,21 @@ import {
   LoaderCircle,
   Save,
   ScanLine,
-  SlidersHorizontal,
   X,
 } from 'lucide-react'
-import {
-  type Answers,
-  type Sign,
-  emptyAnswers,
-  clues,
-  lighting,
-  drainage,
-  signName,
-  speciesById,
-} from './garden.ts'
+import { type Answers, type Sign, emptyAnswers, lighting, drainage, signName, speciesById } from './garden.ts'
+import { compareViews } from './match.ts'
+import { isPlantLabel, traits } from './botany.ts'
+import { amend, confirmed, relevantClues, reviewMark, setClue, startMarks, toggleSign } from './evidence.ts'
+import { MatchRows, ReviewChanges, SoilDetails } from './PhotoReview.tsx'
+import { CropPhoto } from './CropPhoto.tsx'
+import { AnotherView, type ViewKind, type View } from './AnotherView.tsx'
 import { isSpecialist } from './identity.ts'
 import { diagnose } from './diagnose.ts'
-import { type Plant, latestPhoto } from './store.ts'
-import { Dialog, PlantPicker, Signs, useApp } from './ui.tsx'
+import { type Plant, latestPhoto, validPhoto, validAnswers } from './store.ts'
+import { Dialog, PlantPicker, Signs, Specimen, useApp } from './ui.tsx'
 import { PlanView, SavePlan, type Draft } from './Checkup.tsx'
-import { CameraButtons, PhotoMap, markDetail } from './PhotoTools.tsx'
+import { CameraButtons, PhotoMap, markDetail, markTitle } from './PhotoTools.tsx'
 import { analyzePhoto, preparePhoto, type PhotoStep } from './scan.ts'
 import {
   validReport,
@@ -52,6 +48,8 @@ type ResultDraft = Draft & {
   sample: boolean
   done: string[]
   selected?: PlantLabel
+  detailReport?: PhotoReport
+  contextReport?: PhotoReport
 }
 const current = 'sprig:photo:2'
 export function clearPhoto() {
@@ -65,12 +63,40 @@ function resume(): ResultDraft | undefined {
   try {
     const value = JSON.parse(sessionStorage.getItem(current) || 'null')
     if (
-      value?.photo?.startsWith('data:image/jpeg;base64,') &&
+      value?.photo &&
+      validPhoto(value.photo) &&
       validReport(value.report) &&
-      Array.isArray(value.answers?.signs) &&
+      (!value.selected || isPlantLabel(value.selected)) &&
+      (value.contextPhoto === undefined ||
+        (validPhoto(value.contextPhoto) &&
+          validReport(value.contextReport) &&
+          validReport(value.detailReport))) &&
+      validAnswers(value.answers, true) &&
       Array.isArray(value.done)
-    )
-      return value
+    ) {
+      const draft = value as ResultDraft
+      // Version 2.0 copied guesses into a draft without recording confirmation.
+      // Keep distinct manual selections, saved plants and other observations.
+      if (draft.confirmedPlant === undefined) {
+        const automatic = !!draft.selected && draft.selected === draft.report.guess
+        draft.confirmedPlant = !automatic && draft.answers.species !== 'other'
+        if (automatic) {
+          draft.answers.species = 'other'
+          draft.suggestedName = undefined
+          draft.done = []
+        }
+        draft.answers.unconfirmed = draft.report.marks
+          .map(m => m.sign)
+          .filter(
+            sign =>
+              draft.answers.signs.includes(sign) &&
+              !(sign === 'yellow'
+                ? draft.answers.clues.includes('aged')
+                : draft.answers.clues.some(key => key === 'spread' || key === 'bleach')),
+          )
+      }
+      return draft
+    }
   } catch {
     clearPhoto()
   }
@@ -104,7 +130,6 @@ const stages: Record<PhotoStep, string> = {
   examining: 'Looking at the leaves…',
   mapping: 'Marking visible changes…',
 }
-const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter(x => x !== v) : [...list, v])
 function PhotoDetails({
   answers,
   onChange,
@@ -119,12 +144,8 @@ function PhotoDetails({
     <Dialog onClose={close} title="Refine the checkup" wide>
       <div className="amend-form">
         <h3>What’s changed?</h3>
-        <p>Tap to add a change or remove a mark that’s normal for your plant.</p>
-        <Signs
-          current={draft.signs}
-          all
-          pick={sign => setDraft({ ...draft, signs: toggle(draft.signs, sign) })}
-        />
+        <p>Choose the changes you can confirm. You can ignore a photo mark from the checkup.</p>
+        <Signs current={confirmed(draft)} all pick={sign => setDraft(toggleSign(draft, sign))} />
         <label>
           How much light does it get?
           <select
@@ -142,7 +163,7 @@ function PhotoDetails({
           Does the pot have drainage holes?
           <select
             value={draft.drain}
-            onChange={e => setDraft({ ...draft, drain: e.target.value as Answers['drain'] })}
+            onChange={e => setDraft(amend(draft, { drain: e.target.value as Answers['drain'] }))}
           >
             {drainage.map(([id, label]) => (
               <option key={id} value={id}>
@@ -153,12 +174,12 @@ function PhotoDetails({
         </label>
         <h3>Other clues</h3>
         <div className="amend-chips">
-          {clues.map(([key, copy]) => (
+          {relevantClues({ ...draft, signs: confirmed(draft) }).map(([key, copy]) => (
             <button
               key={key}
               className="chip"
               aria-pressed={draft.clues.includes(key)}
-              onClick={() => setDraft({ ...draft, clues: toggle(draft.clues, key) })}
+              onClick={() => setDraft(amend(draft, { clues: setClue(draft.clues, key) }))}
             >
               {draft.clues.includes(key) && <Check size={15} />}
               {copy}
@@ -220,6 +241,21 @@ function assessment(answers: Answers, report: PhotoReport) {
   const marks = report.marks.filter(m => answers.signs.includes(m.sign))
   const extra = answers.signs.filter(s => !marks.some(m => m.sign === s))
   const has = (sign: Sign) => marks.some(m => m.sign === sign)
+  if (marks.length === 1 && ['pale', 'texture'].includes(marks[0].pattern)) {
+    return [markTitle(marks[0]), markDetail(marks[0])]
+  }
+  if (answers.unconfirmed?.length && marks.length) {
+    const parts = [
+      has('yellow') ? 'yellow' : '',
+      has('brown') ? 'brown' : '',
+      has('spots') ? 'dark' : '',
+    ].filter(Boolean)
+    const colors = parts.length === 3 ? 'Several' : parts.join(' and ') || 'Colored'
+    return [
+      colors[0].toUpperCase() + colors.slice(1) + ' areas',
+      'Check the marked area against a healthy leaf. Your answers below update the care plan.',
+    ]
+  }
   if (!marks.length)
     return extra.length
       ? [
@@ -230,7 +266,7 @@ function assessment(answers: Answers, report: PhotoReport) {
         ? ['No marks selected', 'You can add a symptom if your plant is drooping, curling or losing leaves.']
         : [
             'No clear discoloration',
-            'I couldn’t pick out a distinct yellow patch, brown edge or dark spot. Check the leaf undersides and add any changes in shape or growth.',
+            'Check the undersides and the base, or add a close-up of the area that worries you.',
           ]
   const title = has('yellow')
     ? has('spots')
@@ -245,8 +281,13 @@ function assessment(answers: Answers, report: PhotoReport) {
       : 'Brown leaf areas'
   let copy = markDetail(marks[0])
   if (has('yellow') && marks.length === 1)
-    copy =
-      'One older leaf can yellow naturally. If several leaves are changing, check moisture and drainage first.'
+    copy = answers.clues.includes('many')
+      ? 'Several leaves have changed. Check how the mix feels below the surface and whether the pot drains.'
+      : answers.clues.includes('young')
+        ? 'Compare the newest fully open leaf with a mature leaf. Check whether the veins are still green.'
+        : answers.clues.includes('aged')
+          ? 'Look for healthy new growth above the fading leaf. Check again if yellowing spreads.'
+          : 'One older leaf can yellow naturally. If several leaves are changing, check moisture and drainage first.'
   if (marks.length > 1)
     copy = has('spots')
       ? 'Look closely at the darker marks. Are they dry and stable, or wet and spreading? Check a nearby leaf for new marks.'
@@ -265,7 +306,9 @@ function Analysis({
   saved: (p: Plant) => void
 }) {
   const { garden } = useApp()
-  const [panel, open] = useState<'refine' | 'plant' | 'save'>()
+  const [panel, open] = useState<'refine' | 'plant' | 'save' | 'view'>()
+  const [cropping, crop] = useState<ViewKind>()
+  const [beforeCrop, restore] = useState<ResultDraft>()
   const plan = useRef<HTMLDivElement>(null)
   const [below, setBelow] = useState(false)
   useEffect(() => {
@@ -290,24 +333,69 @@ function Analysis({
     report = draft.report
   const plant = garden.plants.find(p => p.id === draft.plant)
   const species = speciesById(a.species)
-  const selected =
-    plant?.name ||
-    (draft.selected ? displayLabel(draft.selected) : a.species === 'other' ? 'Choose a plant' : species.name)
+  const selected = draft.selected
+    ? displayLabel(draft.selected)
+    : a.species === 'other'
+      ? draft.confirmedPlant
+        ? 'Other or unknown'
+        : 'Choose a plant'
+      : species.name
   const [title, description] = assessment(a, report)
   const finding = useMemo(() => diagnose(a), [a])
   function change(part: Partial<Answers>) {
-    update({ ...draft, answers: { ...a, ...part }, done: [] })
+    update({ ...draft, answers: amend(a, part), done: [] })
   }
   function choose(id: string, p?: Plant, label?: PlantLabel) {
     update({
       ...draft,
-      plant: p?.id,
-      answers: { ...a, species: id },
+      plant: p?.id ?? draft.plant,
+      confirmedPlant: true,
+      answers: amend(a, { species: id }),
       done: [],
       suggestedName: label ? displayLabel(label) : undefined,
       selected: label,
     })
     open(undefined)
+  }
+  function addView(kind: ViewKind, incoming: View) {
+    const leaf = kind === 'leaf' ? incoming : { photo: draft.photo, report: draft.detailReport ?? report }
+    const whole =
+      kind === 'whole'
+        ? incoming
+        : { photo: draft.contextPhoto ?? draft.photo, report: draft.contextReport ?? report }
+    const combined = compareViews(leaf.report, whole.report)
+    const choice = draft.confirmedPlant ? draft.selected : combined.guess
+    const answers = startMarks(a, leaf.report.marks, kind === 'leaf' && !cropping ? [] : report.marks)
+    update({
+      ...draft,
+      report: combined,
+      photo: leaf.photo,
+      detailReport: leaf.report,
+      contextPhoto: whole.photo,
+      contextReport: whole.report,
+      answers: { ...answers, species: draft.confirmedPlant ? a.species : 'other' },
+      done: [],
+      selected: choice,
+      suggestedName: draft.confirmedPlant ? draft.suggestedName : undefined,
+    })
+    open(undefined)
+  }
+  function refocus(view: View) {
+    restore(draft)
+    if (draft.contextPhoto && cropping) addView(cropping, view)
+    else {
+      const selected = draft.confirmedPlant ? draft.selected : view.report.guess
+      const next = startMarks(a, view.report.marks, report.marks)
+      update({
+        ...draft,
+        ...view,
+        selected,
+        done: [],
+        suggestedName: draft.confirmedPlant ? draft.suggestedName : undefined,
+        answers: { ...next, species: draft.confirmedPlant ? a.species : 'other' },
+      })
+    }
+    crop(undefined)
   }
   const names = report.matches
   const inPicture = report.marks.map(m => m.sign)
@@ -319,46 +407,138 @@ function Analysis({
           <PhotoMap
             key={draft.photo.slice(-50)}
             photo={draft.photo}
+            contextPhoto={draft.contextPhoto}
+            crop={crop}
             report={draft.report}
             signs={a.signs}
-            remove={sign => change({ signs: a.signs.filter(x => x !== sign) })}
+            remove={sign => change(reviewMark(a, sign, 'ignore'))}
           />
-          <button className="identified row" onClick={() => open('plant')}>
-            <span className="round pale">
-              <Leaf size={20} />
-            </span>
-            <span className="grow">
-              <small>
-                {plant
-                  ? 'My plant'
-                  : draft.selected && draft.selected === report.guess
-                    ? 'Possible match'
-                    : a.species === 'other' && !draft.selected
-                      ? 'Plant type unknown'
-                      : 'Plant type'}
-              </small>
-              <strong>{selected}</strong>
-            </span>
-            <span className="change-name">{selected === 'Choose a plant' ? 'Optional' : 'Change'}</span>
-            <ChevronRight />
-          </button>
+          {beforeCrop && (
+            <button
+              className="text-btn restore-crop"
+              onClick={() => {
+                const original = beforeCrop
+                const edited = startMarks(a, original.report.marks, report.marks)
+                update({
+                  ...original,
+                  answers: { ...edited, species: a.species },
+                  plant: draft.plant,
+                  confirmedPlant: draft.confirmedPlant,
+                  done: [],
+                  selected: draft.confirmedPlant ? draft.selected : original.selected,
+                  suggestedName: draft.suggestedName,
+                })
+                restore(undefined)
+              }}
+            >
+              Undo crop
+            </button>
+          )}
+          <div className="identity-block">
+            <button className="identified row" onClick={() => open('plant')}>
+              {species.label ? (
+                <span className="specimen">
+                  <Specimen label={species.label} />
+                </span>
+              ) : names.length && !draft.confirmedPlant ? (
+                <span className="specimen">
+                  <Specimen label={names[0]} />
+                </span>
+              ) : (
+                <span className="round pale">
+                  <Leaf size={20} />
+                </span>
+              )}
+              <span className="grow">
+                <small>
+                  {plant
+                    ? plant.name
+                    : draft.confirmedPlant
+                      ? 'Your choice'
+                      : draft.selected
+                        ? 'Possible match · confirm for care'
+                        : names.length
+                          ? 'A few possibilities'
+                          : 'Plant type unknown'}
+                </small>
+                <strong>
+                  {a.species === 'other' && names.length > 0 && !draft.confirmedPlant && !draft.selected
+                    ? 'Compare ' + names.length + (names.length === 1 ? ' match' : ' matches')
+                    : selected}
+                </strong>
+                {a.species === 'other' && !!names.length && !draft.confirmedPlant && !draft.selected && (
+                  <small>{names.map(name => displayLabel(name)).join(' · ')}</small>
+                )}
+              </span>
+              {(a.species !== 'other' || draft.selected) && (
+                <span className="change-name">
+                  {names.length > 1 && !draft.confirmedPlant ? 'Compare' : 'Change'}
+                </span>
+              )}
+              <ChevronRight size={18} />
+            </button>
+            {draft.selected && !draft.confirmedPlant && (
+              <p className="trait">{traits[draft.selected].shape}</p>
+            )}
+            {report.pairing && (!draft.confirmedPlant || report.pairing === 'different') && (
+              <p className="pair-note" role="status">
+                {report.pairing === 'different'
+                  ? draft.confirmedPlant
+                    ? 'The two photos suggest different plants. Your plan keeps the type you chose.'
+                    : 'The two photos suggest different plants. Compare the matches before choosing.'
+                  : report.pairing === 'agree'
+                    ? 'Both views point to the same plant.'
+                    : report.pairing === 'whole'
+                      ? 'The whole plant helps with the name. Check the leaf detail for marks.'
+                      : 'The whole plant was hard to identify. Compare the leaf detail with the guide.'}
+              </p>
+            )}
+            {plant && report.guess && guideFor(report.guess) !== a.species && !draft.selected && (
+              <p className="pair-note">
+                The photo suggests {displayLabel(report.guess)}. Tap the plant name to check it against the
+                saved type.
+              </p>
+            )}
+            <div className="review-actions">
+              {draft.selected && !draft.confirmedPlant && (
+                <button
+                  className="text-btn"
+                  onClick={() => choose(guideFor(draft.selected), undefined, draft.selected)}
+                >
+                  <Leaf size={16} /> Looks right
+                </button>
+              )}
+              <button className="text-btn add-view-button" onClick={() => open('view')}>
+                <ImagePlus size={17} />
+                {draft.contextPhoto ? 'Replace a view' : 'Add second photo'}
+              </button>
+            </div>
+          </div>
           <div className="photo-summary">
             <h1>{title}</h1>
             <p>{description}</p>
             {more.length > 0 && report.marks.some(m => a.signs.includes(m.sign)) && (
               <p className="extra-signs">Also selected · {more.map(signName).join(', ')}</p>
             )}
-            <button className="text-btn" onClick={() => open('refine')}>
-              <SlidersHorizontal size={17} />
-              Edit symptoms & conditions
-            </button>
           </div>
+          <ReviewChanges answers={a} set={change} report={report} edit={() => open('refine')} />
           <WaterQuestion answers={a} set={change} />
+          <SoilDetails answers={a} set={change} />
           <div className="visually-hidden" role="status" aria-live="polite">
             {finding.title}. {finding.steps[0].title}.
           </div>
         </div>
         <div className="scan-plan" ref={plan} tabIndex={-1}>
+          {a.species === 'other' && !draft.confirmedPlant && names.length > 0 && (
+            <button className="care-type" onClick={() => open('plant')}>
+              <Leaf size={18} />
+              <span>
+                <strong>General plant care</strong>
+                <small>Choose a match to tailor the plan.</small>
+              </span>
+              <ChevronRight size={17} />
+            </button>
+          )}
           <PlanView
             fromPhoto
             finding={finding}
@@ -405,24 +585,41 @@ function Analysis({
           onPick={id => choose(id)}
           suggestions={
             names.length ? (
-              <>
-                <h3 className="mini-head">From this photo</h3>
-                <div className="list">
-                  {names.map(name => (
-                    <button
-                      key={name}
-                      className="row"
-                      onClick={() => choose(guideFor(name), undefined, name)}
-                    >
-                      <Leaf size={19} />
-                      <strong className="grow">{displayLabel(name)}</strong>
-                      {draft.selected === name ? <Check /> : <ChevronRight />}
-                    </button>
-                  ))}
-                </div>
-              </>
+              <MatchRows
+                names={names}
+                current={a.species}
+                photo={draft.photo}
+                whole={draft.contextPhoto}
+                choose={name => choose(guideFor(name), undefined, name)}
+              />
             ) : undefined
           }
+        />
+      )}
+      {cropping && (
+        <CropPhoto
+          photo={cropping === 'whole' ? draft.contextPhoto! : draft.photo}
+          feedback={feedback}
+          stages={stages}
+          close={() => crop(undefined)}
+          apply={refocus}
+        />
+      )}
+      {panel === 'view' && (
+        <AnotherView
+          initial={
+            !draft.contextPhoto && !draft.selected && a.species === 'other' && report.marks.length
+              ? 'whole'
+              : 'leaf'
+          }
+          previous={[draft.photo, draft.contextPhoto]}
+          add={(kind, view) => {
+            restore(undefined)
+            addView(kind, view)
+          }}
+          feedback={feedback}
+          stages={stages}
+          close={() => open(undefined)}
         />
       )}
       {panel === 'refine' && <PhotoDetails answers={a} onChange={change} close={() => open(undefined)} />}
@@ -445,6 +642,7 @@ export function PhotoCheck({ initial, reset }: { initial: ScanStart; reset: () =
   const [trouble, setTrouble] = useState<[string, string]>()
   const [stage, setStage] = useState<PhotoStep>('opening')
   const [replace, setReplace] = useState(false)
+  const [framing, setFraming] = useState(false)
   const [retry, repeat] = useState(0)
   const plant = garden.plants.find(p => p.id === (result ? result.plant : initial.plant))
   const profile = plant && latestPhoto(plant)
@@ -476,7 +674,7 @@ export function PhotoCheck({ initial, reset }: { initial: ScanStart; reset: () =
         }
         const r = analysis.report
         const selected = !initial.species || initial.species === 'other' ? r.guess : undefined
-        const species = initial.species && initial.species !== 'other' ? initial.species : guideFor(selected)
+        const species = initial.species || 'other'
         setResult({
           photo: src,
           report: r,
@@ -484,9 +682,9 @@ export function PhotoCheck({ initial, reset }: { initial: ScanStart; reset: () =
           plant: initial.plant,
           origin: initial.origin,
           sample: photo === 'sample',
-          answers: { ...emptyAnswers(), signs: r.marks.map(m => m.sign), species },
+          answers: startMarks({ ...emptyAnswers(), species }, r.marks),
+          confirmedPlant: !!initial.species && initial.species !== 'other',
           selected,
-          suggestedName: selected ? displayLabel(selected) : undefined,
         })
       } catch (error) {
         if (!signal.aborted) {
@@ -528,7 +726,11 @@ export function PhotoCheck({ initial, reset }: { initial: ScanStart; reset: () =
           <ArrowLeft />
         </button>
         <strong>
-          {result?.sample ? 'Sample photo' : result ? 'Photo check' : plant?.name || 'Photo check'}
+          {result?.sample && !result.contextPhoto
+            ? 'Sample photo'
+            : result
+              ? 'Photo check'
+              : plant?.name || 'Photo check'}
         </strong>
         {result ? (
           <button className="text-btn" onClick={() => setReplace(true)}>
@@ -580,6 +782,11 @@ export function PhotoCheck({ initial, reset }: { initial: ScanStart; reset: () =
               Try again
             </button>
           )}
+          {preview && trouble && [feedback.empty, feedback.distant].includes(trouble) && (
+            <button className="btn full focus-retake" onClick={() => setFraming(true)}>
+              <ScanLine /> Focus on one plant
+            </button>
+          )}
           <CameraButtons pick={newPhoto} retake={!!trouble} />
           {profile && (
             <button className="row use-profile panel" onClick={() => newPhoto(profile)}>
@@ -607,6 +814,34 @@ export function PhotoCheck({ initial, reset }: { initial: ScanStart; reset: () =
           saved={p => {
             reset()
             go('plant/' + p.id, true)
+          }}
+        />
+      )}
+      {framing && preview && (
+        <CropPhoto
+          photo={preview}
+          close={() => setFraming(false)}
+          feedback={feedback}
+          stages={stages}
+          apply={({ photo, report }) => {
+            const confirmedPlant = !!initial.species && initial.species !== 'other'
+            const selected = confirmedPlant ? undefined : report.guess
+            setResult({
+              photo,
+              report,
+              selected,
+              confirmedPlant,
+              plant: initial.plant,
+              done: [],
+              origin: initial.origin,
+              sample: false,
+              answers: startMarks(
+                { ...emptyAnswers(), species: confirmedPlant ? initial.species! : 'other' },
+                report.marks,
+              ),
+              suggestedName: undefined,
+            })
+            setFraming(false)
           }}
         />
       )}

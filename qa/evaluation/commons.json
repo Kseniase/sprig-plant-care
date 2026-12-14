@@ -1,0 +1,927 @@
+[
+  {
+    "taxon": "Monstera deliciosa",
+    "expected": [
+      "monstera-deliciosa"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Plantae_in_Office.jpg",
+    "author": "Ruslan V Albitsky aka Pauk",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Plantae_in_Office.jpg/500px-Plantae_in_Office.jpg",
+    "sha256": "339169458058bb76ddec923d927a06742456fed1dd0b65cd555f4dcae808d5f6"
+  },
+  {
+    "taxon": "Epipremnum aureum",
+    "expected": [
+      "pothos-golden"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Money_plant_3.jpg",
+    "author": "Pallabi Dutta.Baruah",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Money_plant_3.jpg/500px-Money_plant_3.jpg",
+    "sha256": "685df634fa509921f236a1cdf75e6211dbc136fb1b3a01085f7071f996745a83"
+  },
+  {
+    "taxon": "Maranta leuconeura",
+    "expected": [
+      "prayer-plant-maranta"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Maranta_leuconeura_D2402.jpg",
+    "author": "Tangopaso",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Maranta_leuconeura_D2402.jpg/500px-Maranta_leuconeura_D2402.jpg",
+    "sha256": "f7b59aa13e14c3ec58cc499acc090271c009099d63065ded59512b5d14af92cc"
+  },
+  {
+    "taxon": "Spathiphyllum wallisii",
+    "expected": [
+      "peace-lily"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Maseta.jpg",
+    "author": "CesarAlbertoHerrera",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Maseta.jpg/500px-Maseta.jpg",
+    "sha256": "472e9bd2916d146f45ed473bcd851c89018943f03c7d0dcc4d74104b7fb22345"
+  },
+  {
+    "taxon": "Chlorophytum comosum",
+    "expected": [
+      "spider-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Chlorophytum_comosum_-_Botanischer_Garten_-_Heidelberg,_Germany_-_DSC01199.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chlorophytum_comosum_-_Botanischer_Garten_-_Heidelberg%2C_Germany_-_DSC01199.jpg/500px-Chlorophytum_comosum_-_Botanischer_Garten_-_Heidelberg%2C_Germany_-_DSC01199.jpg",
+    "sha256": "fd06c792fc9a139c05eece44c23950f8818deaafbbbe359b3248aa6eb456f263"
+  },
+  {
+    "taxon": "Phalaenopsis",
+    "expected": [
+      "orchid-phalaenopsis"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Per_Ola_Wiberg_~_mostly_away_-_orchid.jpg",
+    "author": "Per Ola Wiberg from Ekerö, Sweden",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Flickr_-_Per_Ola_Wiberg_~_mostly_away_-_orchid.jpg/500px-Flickr_-_Per_Ola_Wiberg_~_mostly_away_-_orchid.jpg",
+    "sha256": "73a1352aa5ae469bf6f242bc3a535e2e48b8df8800cf4e60a7b7bb9a9e412571"
+  },
+  {
+    "taxon": "Ficus elastica",
+    "expected": [
+      "rubber-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:2022-05-12_13_12_47_Yellowing_leaf_on_a_potted_Rubber_Tree_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
+    "author": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/2022-05-12_13_12_47_Yellowing_leaf_on_a_potted_Rubber_Tree_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/500px-2022-05-12_13_12_47_Yellowing_leaf_on_a_potted_Rubber_Tree_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg",
+    "sha256": "bdb4459a39e159f5e51e4178db306be535fd9d7ab6ca9595eccfa40b914391e7"
+  },
+  {
+    "taxon": "Ficus elastica",
+    "expected": [
+      "rubber-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Gummibaum_(Ficus_elastica_Robusta).jpg",
+    "author": "Maja Dumat",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Gummibaum_%28Ficus_elastica_Robusta%29.jpg/500px-Gummibaum_%28Ficus_elastica_Robusta%29.jpg",
+    "sha256": "6a80d4c0d32d922dbb81791fcec72fb3ba7c9c70dc190e37f745df8cee2777aa"
+  },
+  {
+    "taxon": "Ficus benjamina",
+    "expected": [
+      "weeping-fig"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Big_potted_tree_like_plant.JPG",
+    "author": "Piotrus ( Piotr Konieczny aka Prokonsul Piotrus Talk )",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Big_potted_tree_like_plant.JPG/500px-Big_potted_tree_like_plant.JPG",
+    "sha256": "35b97bb86a695cd767586af3924c72430042dc33dd01a730c4757e8a607732f7"
+  },
+  {
+    "taxon": "Dracaena trifasciata",
+    "expected": [
+      "snake-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Dracaena_trifasciata_%27Laurentii%27_-_Begonia_House_-_Wellington_Botanic_Garden_-_Wellington,_NZ_-_DSC09390.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Dracaena_trifasciata_%27Laurentii%27_-_Begonia_House_-_Wellington_Botanic_Garden_-_Wellington%2C_NZ_-_DSC09390.jpg/500px-Dracaena_trifasciata_%27Laurentii%27_-_Begonia_House_-_Wellington_Botanic_Garden_-_Wellington%2C_NZ_-_DSC09390.jpg",
+    "sha256": "76c74ff3857cf405c5928b0b035b772927bc6fd6c5e02a8551b50b97a2df2939"
+  },
+  {
+    "taxon": "Crassula ovata",
+    "expected": [
+      "jade-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Crassula_ovata_a_Roma_03.jpg",
+    "author": "Camelia.boban",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Crassula_ovata_a_Roma_03.jpg/500px-Crassula_ovata_a_Roma_03.jpg",
+    "sha256": "9df144f8d43fe086c1b9b1b919a453db28191bf67a62244102816ef00796f3cb"
+  },
+  {
+    "taxon": "Chrysalidocarpus lutescens",
+    "expected": [
+      "areca-palm"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Dypsis_lutescens_(_Golden_palm_).jpg",
+    "author": "Stephanie cheks",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Dypsis_lutescens_%28_Golden_palm_%29.jpg/500px-Dypsis_lutescens_%28_Golden_palm_%29.jpg",
+    "sha256": "ce31a60d40622ce6c9605a4d73d49dceab51c5360be4f9357457240d601d69c0"
+  },
+  {
+    "taxon": "Zamioculcas zamiifolia",
+    "expected": [
+      "zz-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Zamioculcas_zamiifolia_-_Botanical_Garden_in_Kaisaniemi,_Helsinki_-_DSC03685.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Zamioculcas_zamiifolia_-_Botanical_Garden_in_Kaisaniemi%2C_Helsinki_-_DSC03685.JPG/500px-Zamioculcas_zamiifolia_-_Botanical_Garden_in_Kaisaniemi%2C_Helsinki_-_DSC03685.JPG",
+    "sha256": "65d64ec9dea212465ecddae2dd75cedc35b60ce9e89593c678f5ef3c5ddda884"
+  },
+  {
+    "taxon": "Philodendron hederaceum",
+    "expected": [
+      "philodendron-heartleaf"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Philodendron_hederaceum_hederaceum_Brasil_0zz.jpg",
+    "author": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Philodendron_hederaceum_hederaceum_Brasil_0zz.jpg/500px-Philodendron_hederaceum_hederaceum_Brasil_0zz.jpg",
+    "sha256": "47b768dfb4fa864597afd220030dcaa6cea7b8ece350adf577a58542f8e2a2e0"
+  },
+  {
+    "taxon": "Begonia maculata",
+    "expected": [
+      "begonia-maculata"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Begonia_maculata_Raddi_03.jpg",
+    "author": "GCornelis",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Begonia_maculata_Raddi_03.jpg/500px-Begonia_maculata_Raddi_03.jpg",
+    "sha256": "428ef19f09fd1a13ee2cc9466d2c1083b8da4486974070e423c4045d1a25b5f9"
+  },
+  {
+    "taxon": "Syngonium podophyllum",
+    "expected": [
+      "syngonium-podophyllum"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Syngonium_podophyllum_(Araceae)_08.jpg",
+    "author": "Filo gèn'",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Syngonium_podophyllum_%28Araceae%29_08.jpg/500px-Syngonium_podophyllum_%28Araceae%29_08.jpg",
+    "sha256": "6b50c07dc5803c041bae4a3137afcfd648bf5fc0109641d32d20c4af8d689e1d"
+  },
+  {
+    "taxon": "Aloe vera",
+    "expected": [
+      "aloe-vera"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Aloe_Vera_(55432).jpg",
+    "author": "SarKaLay စာကလေး",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Aloe_Vera_%2855432%29.jpg/500px-Aloe_Vera_%2855432%29.jpg",
+    "sha256": "65818366c11b69a81aa8125829eb69e8bab141039f95541dbe005456388cd1c4"
+  },
+  {
+    "taxon": "Pilea peperomioides",
+    "expected": [
+      "pilea-coin"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Pilea_peperomioides.jpg",
+    "author": "Quackor",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Pilea_peperomioides.jpg/500px-Pilea_peperomioides.jpg",
+    "sha256": "dc560db7cbd1d82a8a4b17cb984fc9fe9d6cb162ad8fe227aecf644a1a2b5ac1"
+  },
+  {
+    "taxon": "Chamaedorea elegans",
+    "expected": [
+      "parlor-palm"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Chamaedorea_elegans-1-jayanti_nagar-bengaluru-India.jpg",
+    "author": "Yercaud-elango",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Chamaedorea_elegans-1-jayanti_nagar-bengaluru-India.jpg/500px-Chamaedorea_elegans-1-jayanti_nagar-bengaluru-India.jpg",
+    "sha256": "fb69456326794457e0aeae5af9abc1f3a9f1fc32928575274d536474b955c474"
+  },
+  {
+    "taxon": "Scindapsus pictus",
+    "expected": [
+      "satin-pothos"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Scindapsus_pictus_01.jpg",
+    "author": "Kor!An (Корзун Андрей)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Scindapsus_pictus_01.jpg/500px-Scindapsus_pictus_01.jpg",
+    "sha256": "ebb4af92cd756dae663fd07916c55af7e8b6df0c937fe31a8a8d0ff84d8a2afa"
+  },
+  {
+    "taxon": "Rhaphidophora tetrasperma",
+    "expected": [
+      "mini-monstera"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Young_Rhaphidophora_tetrasperma.jpg",
+    "author": "Theoperatingsystem ,",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Young_Rhaphidophora_tetrasperma.jpg/500px-Young_Rhaphidophora_tetrasperma.jpg",
+    "sha256": "4ebc096b797cb414f1590d00ca2e9e4fcdd888895d760f84f8baf55fa98d9d0f"
+  },
+  {
+    "taxon": "Goeppertia orbifolia",
+    "expected": [
+      "calathea-orbifolia"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Calathea_orbifolia.jpg",
+    "author": "Whoisjohngalt",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Calathea_orbifolia.jpg/500px-Calathea_orbifolia.jpg",
+    "sha256": "a8db05cef944e9a57ac8c49336ef75c24a8ef61972f6a4024a7f6b2a1f0d00b7"
+  },
+  {
+    "taxon": "Alocasia zebrina",
+    "expected": [
+      "alocasia-zebrina"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Alocasia_zebrina_cultivada_em_vaso.jpg",
+    "author": "Aureonatal",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Alocasia_zebrina_cultivada_em_vaso.jpg/500px-Alocasia_zebrina_cultivada_em_vaso.jpg",
+    "sha256": "0f8c3c741831c2f6d7fadd8225c9b060eeb7cf3573905e05b99869f14e9e01d6"
+  },
+  {
+    "taxon": "Hypoestes phyllostachya",
+    "expected": [
+      "polka-dot-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Hypoestes_phyllostachya_-_Polka_Dot_Plant_01.JPG",
+    "author": "Vinayaraj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Hypoestes_phyllostachya_-_Polka_Dot_Plant_01.JPG/500px-Hypoestes_phyllostachya_-_Polka_Dot_Plant_01.JPG",
+    "sha256": "e7b739bef29d3c944d0459a26ae6a016d8ead999a5358e50ed6df71e11bc43fe"
+  },
+  {
+    "taxon": "Fittonia albivenis",
+    "expected": [
+      "nerve-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Fittonia_albivenis_001.JPG",
+    "author": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Fittonia_albivenis_001.JPG/500px-Fittonia_albivenis_001.JPG",
+    "sha256": "51db3a0cb411caa7b210c297a809e672e66e2346989b103356cf31a694fea530"
+  },
+  {
+    "taxon": "Hoya carnosa",
+    "expected": [
+      "hoya-carnosa"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Hoya_carnosa_-_Begonia_House_-_Wellington_Botanic_Garden_-_Wellington,_NZ_-_DSC09338.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hoya_carnosa_-_Begonia_House_-_Wellington_Botanic_Garden_-_Wellington%2C_NZ_-_DSC09338.jpg/500px-Hoya_carnosa_-_Begonia_House_-_Wellington_Botanic_Garden_-_Wellington%2C_NZ_-_DSC09338.jpg",
+    "sha256": "b1a17cabde0fed6b68033303999423f794f61b8c2b006a93ab4268423562ea48"
+  },
+  {
+    "taxon": "Goeppertia insignis",
+    "expected": [
+      "calathea-lancifolia"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Calathea_lancifolia_(19946129259).jpg",
+    "author": "Dick Culbert from Gibsons, B.C., Canada",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Calathea_lancifolia_%2819946129259%29.jpg/500px-Calathea_lancifolia_%2819946129259%29.jpg",
+    "sha256": "c31c2237ba8b865b2c5890c282522af23babb938d5353bfc8bb3c24627cdfa1c"
+  },
+  {
+    "taxon": "Livistona chinensis",
+    "expected": [
+      "chinese-fan-palm"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Livistona_chinensis_-_Chengdu_Botanical_Garden_-_Chengdu,_China_-_DSC03493.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Livistona_chinensis_-_Chengdu_Botanical_Garden_-_Chengdu%2C_China_-_DSC03493.JPG/500px-Livistona_chinensis_-_Chengdu_Botanical_Garden_-_Chengdu%2C_China_-_DSC03493.JPG",
+    "sha256": "eb51d13d470689c9f850dedab0dbaa19f09befde2d3707ac0d39b78600d69ef0"
+  },
+  {
+    "taxon": "Heptapleurum arboricola",
+    "expected": [
+      "umbrella-tree-dwarf"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Leaves_Schefflera_arboricola_2009.jpg",
+    "author": "Shack",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Leaves_Schefflera_arboricola_2009.jpg/500px-Leaves_Schefflera_arboricola_2009.jpg",
+    "sha256": "2efed99068fa0bced70bc81a53d0e601aa2d1f31fc9d7563a7e3658bfbf66663"
+  },
+  {
+    "taxon": "Begonia rex",
+    "expected": [
+      "rex-begonia"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Begonia_rex_-_Botanischer_Garten_-_Heidelberg,_Germany_-_DSC00987.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Begonia_rex_-_Botanischer_Garten_-_Heidelberg%2C_Germany_-_DSC00987.jpg/500px-Begonia_rex_-_Botanischer_Garten_-_Heidelberg%2C_Germany_-_DSC00987.jpg",
+    "sha256": "57a44bc074fe222a10c6bad0b6991212d41dd6f034c7746e6031b19a96aed02a"
+  },
+  {
+    "taxon": "Codiaeum variegatum",
+    "expected": [
+      "croton"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:A_plant_of_Croton_grown_in_Sherpur,_Bihar,_India.jpg",
+    "author": "Contributers2020",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/A_plant_of_Croton_grown_in_Sherpur%2C_Bihar%2C_India.jpg/500px-A_plant_of_Croton_grown_in_Sherpur%2C_Bihar%2C_India.jpg",
+    "sha256": "ec51c74ddbb854515a1edc7987e2c0fd696dcd5e25c739e710d5a8ea382321d7"
+  },
+  {
+    "taxon": "Nephrolepis exaltata",
+    "expected": [
+      "boston-fern"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Nephrolepis_exaltata_(in_a_greenhouse)_01.JPG",
+    "author": "Kor!An (Корзун Андрей)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Nephrolepis_exaltata_%28in_a_greenhouse%29_01.JPG/500px-Nephrolepis_exaltata_%28in_a_greenhouse%29_01.JPG",
+    "sha256": "16835295e9e4e05dea3f6d7b288c8c43ff4e5b656987818b11d4dff84744b1c5"
+  },
+  {
+    "taxon": "Haworthiopsis attenuata",
+    "expected": [
+      "haworthia-zebra"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Green_plant_with_white_spots.JPG",
+    "author": "Mattman723",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Green_plant_with_white_spots.JPG/500px-Green_plant_with_white_spots.JPG",
+    "sha256": "a63447250c2adac9fc5e1492966a0c914e93381a47ee0e378276000c75e1a259"
+  },
+  {
+    "taxon": "Schlumbergera truncata",
+    "expected": [
+      "christmas-cactus"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Cactus_in_pot.jpg",
+    "author": "Scoatesw",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cactus_in_pot.jpg/500px-Cactus_in_pot.jpg",
+    "sha256": "81b3a17f267b1405cde09207d3a1680d88347b644773260f50fcbc34448228ab"
+  },
+  {
+    "taxon": "Strelitzia reginae",
+    "expected": [
+      "bird-of-paradise"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Ave-do-para%C3%ADso,_Strelitzia_reginae,_em_Bag%C3%A9,_Rio_Grande_do_Sul,_Brasil_-_55212138426.jpg",
+    "author": "Gabriel Collares",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Ave-do-para%C3%ADso%2C_Strelitzia_reginae%2C_em_Bag%C3%A9%2C_Rio_Grande_do_Sul%2C_Brasil_-_55212138426.jpg/500px-Ave-do-para%C3%ADso%2C_Strelitzia_reginae%2C_em_Bag%C3%A9%2C_Rio_Grande_do_Sul%2C_Brasil_-_55212138426.jpg",
+    "sha256": "d1d20a73854d18d1733997bc717cc6132ce2a0d902a5b36783dd4c801d56fbaf"
+  },
+  {
+    "taxon": "Curio rowleyanus",
+    "expected": [
+      "string-of-pearls"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Senecio_rowleyanus_potted.jpg",
+    "author": "Flickr user Forest and Kim Starr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Senecio_rowleyanus_potted.jpg/500px-Senecio_rowleyanus_potted.jpg",
+    "sha256": "363a2e3f7d8af0ff80a714a4df86fa92308c801b78b6fdab7fac87d9209eff33"
+  },
+  {
+    "taxon": "Ceropegia woodii",
+    "expected": [
+      "string-of-hearts"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Ceropegia_woodii_-_leaves.JPG",
+    "author": "Photo: Ella Zayith",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ceropegia_woodii_-_leaves.JPG/500px-Ceropegia_woodii_-_leaves.JPG",
+    "sha256": "2a0a3cd8ea7709d342a2fc0cfcc8f4983a76188de67d110a66460963fb4e4364"
+  },
+  {
+    "taxon": "Sedum morganianum",
+    "expected": [
+      "burros-tail"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Burrito_(Sedum_morganianum),_jard%C3%ADn_bot%C3%A1nico_de_Tallinn,_Estonia,_2012-08-13,_DD_02.JPG",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Burrito_%28Sedum_morganianum%29%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_02.JPG/500px-Burrito_%28Sedum_morganianum%29%2C_jard%C3%ADn_bot%C3%A1nico_de_Tallinn%2C_Estonia%2C_2012-08-13%2C_DD_02.JPG",
+    "sha256": "3710e26d18ae748a69ae07b49ebc4b1f152e9776aef65937da729e30621fb62c"
+  },
+  {
+    "taxon": "Peperomia argyreia",
+    "expected": [
+      "peperomia-watermelon"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Peperomia_argyreia-1-bsi-yercaud-salem-India.JPG",
+    "author": "Yercaud-elango",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Peperomia_argyreia-1-bsi-yercaud-salem-India.JPG/500px-Peperomia_argyreia-1-bsi-yercaud-salem-India.JPG",
+    "sha256": "aeefacde8af7a1fb530f3908403ec4bec4ce74d5a2e9c7d1b4014de895a914b9"
+  },
+  {
+    "taxon": "Peperomia obtusifolia",
+    "expected": [
+      "peperomia-obtusifolia"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Peperomia_obtusifolia_3-OB9.jpg",
+    "author": "Jerzy Opioła",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Peperomia_obtusifolia_3-OB9.jpg/500px-Peperomia_obtusifolia_3-OB9.jpg",
+    "sha256": "b6baf5a48ea2ce6c607edb10cde0ed74bc1e343343312141d20eb4c3664f8458"
+  },
+  {
+    "taxon": "Goeppertia makoyana",
+    "expected": [
+      "calathea"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Goeppertia_makoyana_in_Guangzhou_Baiyun_International_Airport_T2.jpg",
+    "author": "JULIANISME",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Goeppertia_makoyana_in_Guangzhou_Baiyun_International_Airport_T2.jpg/500px-Goeppertia_makoyana_in_Guangzhou_Baiyun_International_Airport_T2.jpg",
+    "sha256": "0b3de1bf64d611d743a4aa1499d072034dfcb300fc1ca44ac64d6e0773966f9e",
+    "excluded": "Also present as reference photo 520280180 at a different resolution"
+  },
+  {
+    "taxon": "Aphelandra squarrosa",
+    "expected": [
+      "zebra-plant"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Aphelandra_squarrosa.jpg",
+    "author": "Oeropium",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Aphelandra_squarrosa.jpg/500px-Aphelandra_squarrosa.jpg",
+    "sha256": "35aafeee21e2221004677e0e17ccd06a902320c2d32aec281cb3ed3261813b28"
+  },
+  {
+    "taxon": "Fatsia japonica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Apiales_-_Fatsia_japonica_-_16.jpg",
+    "author": "Emőke Dénes",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Apiales_-_Fatsia_japonica_-_16.jpg/500px-Apiales_-_Fatsia_japonica_-_16.jpg",
+    "sha256": "58743efcde89c326c06e05ba3ff5e18aec9bd2a004f3a73a657f6831b3a1f32f"
+  },
+  {
+    "taxon": "Soleirolia soleirolii",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Soleirolia_soleirolii_-_Talcott_Greenhouse_-_Mount_Holyoke_College_-_DSC04529.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Soleirolia_soleirolii_-_Talcott_Greenhouse_-_Mount_Holyoke_College_-_DSC04529.JPG/500px-Soleirolia_soleirolii_-_Talcott_Greenhouse_-_Mount_Holyoke_College_-_DSC04529.JPG",
+    "sha256": "db40d66422f2c4e76f6b19ad75a57533fef46e53a2e3eefcbdd9e62593e8ea5f"
+  },
+  {
+    "taxon": "Zantedeschia aethiopica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Calla_Lily_(Zantedeschia_aethiopica)_di_Pangalengan.jpg",
+    "author": "Priskamarsila29",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Calla_Lily_%28Zantedeschia_aethiopica%29_di_Pangalengan.jpg/500px-Calla_Lily_%28Zantedeschia_aethiopica%29_di_Pangalengan.jpg",
+    "sha256": "887be0ff1e4aed5a8faf1a14bd18f3cb0541f1722332833bc688d409fdd6fc38"
+  },
+  {
+    "taxon": "Aucuba japonica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Aucuba_japonica_var._variegata-IMG_20161030_085858.jpg",
+    "author": "Sun Jiao (Interaccoonale)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Aucuba_japonica_var._variegata-IMG_20161030_085858.jpg/500px-Aucuba_japonica_var._variegata-IMG_20161030_085858.jpg",
+    "sha256": "54b632c3a62036f93d527772d279b64b2dfc21dfbece52e7eaf8f72aa0518dc8"
+  },
+  {
+    "taxon": "Billbergia nutans",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Billbergia_Nutans_Bromeliad.jpg",
+    "author": "Scott M. Hofmann",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Billbergia_Nutans_Bromeliad.jpg/500px-Billbergia_Nutans_Bromeliad.jpg",
+    "sha256": "0ed16493fd8a8b092acde2852d4ca7389c12e1dc7639ab89056644e83cd381f0"
+  },
+  {
+    "taxon": "Pteris cretica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Pteris_cretica_1.jpg",
+    "author": "Mark Pellegrini",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Pteris_cretica_1.jpg/500px-Pteris_cretica_1.jpg",
+    "sha256": "0eb1495b6581deabd2c960c33bd8a781042601297b45930f1dec3567ed3e3be2"
+  },
+  {
+    "taxon": "Saxifraga stolonifera",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Saxifraga_stolonifera_(whole_plant).jpg",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Saxifraga_stolonifera_%28whole_plant%29.jpg/500px-Saxifraga_stolonifera_%28whole_plant%29.jpg",
+    "sha256": "38eefb939df7815acef6cecc8e9925d5e03ce09b18980489d36c4cf8437ca0c3"
+  },
+  {
+    "taxon": "Ludisia discolor",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Ludisia_discolor_-_Talcott_Greenhouse_-_Mount_Holyoke_College_-_DSC04513.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Ludisia_discolor_-_Talcott_Greenhouse_-_Mount_Holyoke_College_-_DSC04513.JPG/500px-Ludisia_discolor_-_Talcott_Greenhouse_-_Mount_Holyoke_College_-_DSC04513.JPG",
+    "sha256": "44d03a8bb82facd642bcf44d413d9b547ab07163e3cef22a1b92be321feec31e"
+  },
+  {
+    "taxon": "Aeschynanthus radicans",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Aeschynanthus_radicans.jpg",
+    "author": "Michael Wolf",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Aeschynanthus_radicans.jpg/500px-Aeschynanthus_radicans.jpg",
+    "sha256": "183f38bedfdc0d11acfdb075c919ca9000e6d65f49ca32e9bc663a560cd1d28b"
+  },
+  {
+    "taxon": "Pachystachys lutea",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:2010._%D0%92%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_%D0%BD%D0%B0_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_93.jpg",
+    "author": "Andrey Butko",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2010._%D0%92%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_%D0%BD%D0%B0_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_93.jpg/500px-2010._%D0%92%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2_%D0%B2_%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%B5_%D0%BD%D0%B0_%D0%B4%D0%B5%D0%BD%D1%8C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_93.jpg",
+    "sha256": "f00f1db085ca86f3801ff8966667047ca52d4bb296b24aaeadc8db45e8afe987"
+  },
+  {
+    "taxon": "Adonidia merrillii",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Adonidia_merrillii_(LSB,_BYU).jpg",
+    "author": "Ben PL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Adonidia_merrillii_%28LSB%2C_BYU%29.jpg/500px-Adonidia_merrillii_%28LSB%2C_BYU%29.jpg",
+    "sha256": "788096d0c8239d391cf465a6f7ec2a44604c60560b51ee46f2e725b823071b4f"
+  },
+  {
+    "taxon": "Cyperus alternifolius",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Cyperus_alternifolius_-_South_China_Botanical_Garden_2013.11.02_13-31-57.jpg",
+    "author": "Zhangzhugang",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Cyperus_alternifolius_-_South_China_Botanical_Garden_2013.11.02_13-31-57.jpg/500px-Cyperus_alternifolius_-_South_China_Botanical_Garden_2013.11.02_13-31-57.jpg",
+    "sha256": "873920fe444a626d3f0a53e2d249a1f166e7fb6acdef3cc7ee509325c2920905"
+  },
+  {
+    "taxon": "Radermachera sinica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Radermachera_sinica_in_China.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Radermachera_sinica_in_China.jpg/500px-Radermachera_sinica_in_China.jpg",
+    "sha256": "9d2c89e5c78727752ef8be2574ea8e003b0587e1997595068570f230a87ff6b9"
+  },
+  {
+    "taxon": "Homalomena rubescens",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Homalomena_rubescens_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo,_Japan_-_DSC05856.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Homalomena_rubescens_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05856.jpg/500px-Homalomena_rubescens_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05856.jpg",
+    "sha256": "3774f33f82c4457124ae2f89a8ec2a02cc0b588945d046607ae870840a773c78"
+  },
+  {
+    "taxon": "Alpinia zerumbet",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Alpinia_zerumbet_%27Variegata%27_in_Yumenoshima_Tropical_Greenhouse_Dome.jpg",
+    "author": "M108t",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Alpinia_zerumbet_%27Variegata%27_in_Yumenoshima_Tropical_Greenhouse_Dome.jpg/500px-Alpinia_zerumbet_%27Variegata%27_in_Yumenoshima_Tropical_Greenhouse_Dome.jpg",
+    "sha256": "9b6a57db8ef2cbff8e1262a6bc9b59f16720aafdc3fa313bf7ba41855204deda"
+  },
+  {
+    "taxon": "Polyscias fruticosa",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Polyscias_fruticosa_(2).JPG",
+    "author": "Prenn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Polyscias_fruticosa_%282%29.JPG/500px-Polyscias_fruticosa_%282%29.JPG",
+    "sha256": "bcfcf80fb6a7cad48b9dd711c0ebfe64bc9b822844808f755230989eeab57a51"
+  },
+  {
+    "taxon": "Clusia rosea",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Clusia_rosea_aureo_variegata-2-shevaroy_nursery-yercaud-salem-India.JPG",
+    "author": "Yercaud-elango",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Clusia_rosea_aureo_variegata-2-shevaroy_nursery-yercaud-salem-India.JPG/500px-Clusia_rosea_aureo_variegata-2-shevaroy_nursery-yercaud-salem-India.JPG",
+    "sha256": "0fe8c3a1c3da3a8d155732259a8538a2c0559545266d6c2d4bf826715b0ea243"
+  },
+  {
+    "taxon": "Graptopetalum paraguayense",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Cold_Weather_Casualties_from_the_Ramshackle_Greenhouse_(5223487734).jpg",
+    "author": "stephen boisvert from Chicago, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Cold_Weather_Casualties_from_the_Ramshackle_Greenhouse_%285223487734%29.jpg/500px-Cold_Weather_Casualties_from_the_Ramshackle_Greenhouse_%285223487734%29.jpg",
+    "sha256": "f712a658dadade4a75c87f1c12c9496180b98729f91baf9d2fc2053a6202921d"
+  },
+  {
+    "taxon": "Pachyphytum oviferum",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:20260317_Pachyphytum_oviferum_02.jpg",
+    "author": "Flocci Nivis",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/20260317_Pachyphytum_oviferum_02.jpg/500px-20260317_Pachyphytum_oviferum_02.jpg",
+    "sha256": "7998837f173cdfb63dd185240885582dce81530f773c55e290e1497fc2e931d3"
+  },
+  {
+    "taxon": "Gymnocalycium mihanovichii",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Gymnocalycium_mihanovichii_1.JPG",
+    "author": "Petar43",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Gymnocalycium_mihanovichii_1.JPG/500px-Gymnocalycium_mihanovichii_1.JPG",
+    "sha256": "975fa395ee21f017d44523a519620e0d27a8dbed7dd9f20e3c78fefb259bbfc7"
+  },
+  {
+    "taxon": "Mammillaria elongata",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Mammillaria_elongata_(1).jpg",
+    "author": "mikeyskatie from Seattle, WA, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mammillaria_elongata_%281%29.jpg/500px-Mammillaria_elongata_%281%29.jpg",
+    "sha256": "2d1d1848de2bf41bc6f0a2ad2fefec24ce8858a7d2bb1251cdc78d6f93e5cc50"
+  },
+  {
+    "taxon": "Dudleya brittonii",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Dudleya_brittonii_-_Mildred_E._Mathias_Botanical_Garden_-_University_of_California,_Los_Angeles_-_DSC02925.jpg",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Dudleya_brittonii_-_Mildred_E._Mathias_Botanical_Garden_-_University_of_California%2C_Los_Angeles_-_DSC02925.jpg/500px-Dudleya_brittonii_-_Mildred_E._Mathias_Botanical_Garden_-_University_of_California%2C_Los_Angeles_-_DSC02925.jpg",
+    "sha256": "616f124596600471c89e4dd83a9005f7ba7b259fe4618be68b3bbba5c2e3a15b"
+  },
+  {
+    "taxon": "Vanda coerulea",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Vanda_coerulea_-_United_States_Botanic_Garden_-_DSC09600.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Vanda_coerulea_-_United_States_Botanic_Garden_-_DSC09600.JPG/500px-Vanda_coerulea_-_United_States_Botanic_Garden_-_DSC09600.JPG",
+    "sha256": "73f84db2834975de38c76f26bbadddd1e602602c221d52c62da0b33350a31c0a"
+  },
+  {
+    "taxon": "Ardisia crenata",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Ardisia_crenata_2023.jpg",
+    "author": "Woodlot",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ardisia_crenata_2023.jpg/500px-Ardisia_crenata_2023.jpg",
+    "sha256": "cecbe4a794da53e31ba322482d1f83037dac84c3c19ab0ff19d397c223970f77"
+  },
+  {
+    "taxon": "Acer palmatum",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Acer_palmatum,_palmate_maple_leaves,_at_Myddelton_House,_Enfield,_London.jpg",
+    "author": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Acer_palmatum%2C_palmate_maple_leaves%2C_at_Myddelton_House%2C_Enfield%2C_London.jpg/500px-Acer_palmatum%2C_palmate_maple_leaves%2C_at_Myddelton_House%2C_Enfield%2C_London.jpg",
+    "sha256": "df109f5e5dae0b6d04332a348f62e9b56f1966530f007bdb804c9a103b02ddf0"
+  },
+  {
+    "taxon": "Hydrangea macrophylla",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:A_generic_%E2%80%9Cflorist%E2%80%9D_hydrangea_grown_to_be_a_bouqet.jpg",
+    "author": "Michele Dorsey Walfred",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/A_generic_%E2%80%9Cflorist%E2%80%9D_hydrangea_grown_to_be_a_bouqet.jpg/500px-A_generic_%E2%80%9Cflorist%E2%80%9D_hydrangea_grown_to_be_a_bouqet.jpg",
+    "sha256": "32df6153090245c613592242220f068e6cea50a25c55841e10fab4eff44736e1"
+  },
+  {
+    "taxon": "Hosta sieboldiana",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Hosta_elata_BotGardBln07122011A.JPG",
+    "author": "User:BotBln",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Hosta_elata_BotGardBln07122011A.JPG/500px-Hosta_elata_BotGardBln07122011A.JPG",
+    "sha256": "ff233185b3ca73b0a3523bfa9af39712ddd5bc63d89645fd6f756f71b51a399f"
+  },
+  {
+    "taxon": "Farfugium japonicum",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Farfugium_japonicum,_jard%C3%AD_de_Bombas_Gens.jpg",
+    "author": "Joanbanjo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Farfugium_japonicum%2C_jard%C3%AD_de_Bombas_Gens.jpg/500px-Farfugium_japonicum%2C_jard%C3%AD_de_Bombas_Gens.jpg",
+    "sha256": "6b2358f125112ac0a97c25809ba5c643210db5af20cbd9e3bfc5c60a5b950727"
+  },
+  {
+    "taxon": "Tropaeolum majus",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:20_May_2016,_Tropaeolum_majus_in_the_Banks_of_Caminho_de_Albufeira,_Vale_Navio..JPG",
+    "author": "Kolforn",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/20_May_2016%2C_Tropaeolum_majus_in_the_Banks_of_Caminho_de_Albufeira%2C_Vale_Navio..JPG/500px-20_May_2016%2C_Tropaeolum_majus_in_the_Banks_of_Caminho_de_Albufeira%2C_Vale_Navio..JPG",
+    "sha256": "31097d9ab78a50377835224a265285f71b827db7a71dc9b9fdba2ca12cbc8509"
+  },
+  {
+    "taxon": "Arum italicum",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:20260307_Arum_italicum.jpg",
+    "author": "Flocci Nivis",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/20260307_Arum_italicum.jpg/500px-20260307_Arum_italicum.jpg",
+    "sha256": "e54d0da831ed42ca465969a0b7a5d54ee4c3fb181e78aef8578e8200abb4d2df"
+  },
+  {
+    "taxon": "Laurus nobilis",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:%27Laurus_nobilis%27_Laurel_Capel_Manor_College_Gardens_Enfield_London_England.jpg",
+    "author": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%27Laurus_nobilis%27_Laurel_Capel_Manor_College_Gardens_Enfield_London_England.jpg/500px-%27Laurus_nobilis%27_Laurel_Capel_Manor_College_Gardens_Enfield_London_England.jpg",
+    "sha256": "17fd4618e36cf063633ee0c581912e60ea9f2fe322e0ec1a15062fd9fed000a2"
+  },
+  {
+    "taxon": "Helleborus niger",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Aphids_on_Helleborus_niger.jpg",
+    "author": "Michel Vuijlsteke",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Aphids_on_Helleborus_niger.jpg/500px-Aphids_on_Helleborus_niger.jpg",
+    "sha256": "8bbd8ef3ab7daf35418c5827692d1724e3709cb8249c5844695466f0661ba40c"
+  },
+  {
+    "taxon": "Nandina domestica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:%27Nandina_domestica%27_ground_cover_cultivar_at_Capel_Manor_Gardens_Enfield_London_England.jpg",
+    "author": "Acabashi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/%27Nandina_domestica%27_ground_cover_cultivar_at_Capel_Manor_Gardens_Enfield_London_England.jpg/500px-%27Nandina_domestica%27_ground_cover_cultivar_at_Capel_Manor_Gardens_Enfield_London_England.jpg",
+    "sha256": "369ccf59bccf97bf422ecbd210d40e58e66c1858ba7fd2e786372c1eff2a664e"
+  },
+  {
+    "taxon": "Ajuga reptans",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:(MHNT)_Ajuga_reptans_-plant_habit.jpg",
+    "author": "Didier Descouens",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%28MHNT%29_Ajuga_reptans_-plant_habit.jpg/500px-%28MHNT%29_Ajuga_reptans_-plant_habit.jpg",
+    "sha256": "65c0ac5b8d7326b798c2f7df49167202fcb1cd7eff41a0690cf289468196a399"
+  },
+  {
+    "taxon": "Agapanthus africanus",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:African_Lily_(Agapanthus_africanus)_(52887523854).jpg",
+    "author": "Bernard DUPONT from FRANCE",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/African_Lily_%28Agapanthus_africanus%29_%2852887523854%29.jpg/500px-African_Lily_%28Agapanthus_africanus%29_%2852887523854%29.jpg",
+    "sha256": "b13a4879359915c7e5834492939ebd779571ba787fdb267abdaf22e5145847c1"
+  },
+  {
+    "taxon": "Coriandrum sativum",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Coriandrum_sativum_-_Falscher_Mehltau-Plasmopara-petroselini_-_Jan_Hinrichs-Berger.jpg",
+    "author": "Dr. Jan Hinrichs-Berger, LTZ Augustenberg Referat 33 Karlsruhe",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Coriandrum_sativum_-_Falscher_Mehltau-Plasmopara-petroselini_-_Jan_Hinrichs-Berger.jpg/500px-Coriandrum_sativum_-_Falscher_Mehltau-Plasmopara-petroselini_-_Jan_Hinrichs-Berger.jpg",
+    "sha256": "b963b95e332417484c8d759568270de84211aa7a0ebd4abe9d65dd41a8a77ee0"
+  },
+  {
+    "taxon": "Origanum vulgare",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:20130421Origanum_vulgare1.jpg",
+    "author": "AnRo0002",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/20130421Origanum_vulgare1.jpg/500px-20130421Origanum_vulgare1.jpg",
+    "sha256": "b49d3e493ae4163b3898c35e4cc2ca7c9eab41a7ae39c212300a90103decdf69"
+  },
+  {
+    "taxon": "Anethum graveolens",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:20150704Anethum_graveolens1.jpg",
+    "author": "AnRo0002",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/20150704Anethum_graveolens1.jpg/500px-20150704Anethum_graveolens1.jpg",
+    "sha256": "5dd750642bed1b83dab53c8bfbf0112a1f55434348b1a4a28794f8f21f490189"
+  },
+  {
+    "taxon": "Ginkgo biloba",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Folhas_douradas.JPG",
+    "author": "Everflowingriver",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Folhas_douradas.JPG/500px-Folhas_douradas.JPG",
+    "sha256": "94409ff6eb088efae0ff6c10a38fdb3e10396dfbf932bc1667872f24d35e44a8"
+  },
+  {
+    "taxon": "Fuchsia magellanica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:Chilco_(Fuchsia_magellanica)_en_San_Juan,_Isla_Grande_de_Chilo%C3%A9,_Chile.jpg",
+    "author": "CARLOS TEIXIDOR CADENAS",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Chilco_%28Fuchsia_magellanica%29_en_San_Juan%2C_Isla_Grande_de_Chilo%C3%A9%2C_Chile.jpg/500px-Chilco_%28Fuchsia_magellanica%29_en_San_Juan%2C_Isla_Grande_de_Chilo%C3%A9%2C_Chile.jpg",
+    "sha256": "0164cd13d61c620f510bd67a548b99a1510ce28d0c54e9b23589a0e0492d2245"
+  },
+  {
+    "taxon": "Canna indica",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:A_beautiful_Canna_Indica_(42431233402).jpg",
+    "author": "Esin Üstün from Istanbul, Turkey",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/A_beautiful_Canna_Indica_%2842431233402%29.jpg/500px-A_beautiful_Canna_Indica_%2842431233402%29.jpg",
+    "sha256": "ec69a27d868d915f54c6ad150ec6be5658f8838b6ba038419e848aeff0173f35"
+  },
+  {
+    "taxon": "Heliconia rostrata",
+    "expected": [],
+    "source": "https://commons.wikimedia.org/wiki/File:654303_Pozna%C5%84_palmiarnia_07.JPG",
+    "author": "Dawid Galus",
+    "license": "CC BY-SA 3.0 pl",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+    "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/654303_Pozna%C5%84_palmiarnia_07.JPG/500px-654303_Pozna%C5%84_palmiarnia_07.JPG",
+    "sha256": "c0452bdffd39cdec2e8e74f589cc76a65f06f8d4b620d5404622b83d5a15b04a"
+  }
+]

@@ -18,6 +18,7 @@ releases/
 __pycache__/
 *.pyc
 *.npz
+!app/scripts/reference-head.npz
 *.parquet
 
 # Per-developer and hosting files

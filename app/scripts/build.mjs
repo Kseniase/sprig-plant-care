@@ -8,6 +8,24 @@ const out = resolve('dist')
 await rm(out, { recursive: true, force: true })
 await cp('public', out, { recursive: true })
 await cp('../NOTICE', 'dist/licenses/NOTICE.txt')
+// Deliver the CC0 guide in one optional file. No plant-specific URL is
+// requested when someone compares a photo and this works from file: as well.
+const specimens = JSON.parse(await readFile('specimens/index.json', 'utf8'))
+const credits = (await readFile('public/licenses/references.csv', 'utf8')).split('\n')
+const images = {}
+for (const [plant, id] of Object.entries(specimens)) {
+  if (!Number.isSafeInteger(id)) throw new Error('Invalid specimen id')
+  const jpeg = await readFile('specimens/' + id + '.jpg')
+  const hash = createHash('sha256').update(jpeg).digest('hex')
+  if (
+    !credits.some(
+      line => line.startsWith(plant + ',') && line.includes(',' + id + ',CC0,') && line.endsWith(',' + hash),
+    )
+  )
+    throw new Error('Missing CC0 source record for ' + plant)
+  images[plant] = jpeg.toString('base64')
+}
+await writeFile('dist/assets/specimens.js', 'window.sprigSpecimens=' + JSON.stringify(images) + ';\n')
 for (const [pkg, name] of [
   ['fraunces', 'display'],
   ['dm-sans', 'sans'],
@@ -77,7 +95,12 @@ const files = (await readdir(out, { recursive: true, withFileTypes: true }))
 const workerSource = await readFile('src/worker.js', 'utf8')
 const h = createHash('sha256').update(workerSource)
 const kit = createHash('sha256')
-for (const f of ['vision/engine.wasm', 'vision/sprig.onnx']) kit.update(await readFile('dist/' + f))
+const integrity = {}
+for (const f of ['vision/engine.wasm', 'vision/sprig.onnx', 'assets/specimens.js']) {
+  const bytes = await readFile('dist/' + f)
+  integrity['./' + f] = 'sha256-' + createHash('sha256').update(bytes).digest('base64')
+  if (f.startsWith('vision/')) kit.update(bytes)
+}
 for (const f of files) h.update(f).update(await readFile('dist/' + f))
 const version = h.digest('hex').slice(0, 14)
 const offline = files.filter(f => !f.startsWith('licenses/') && !f.includes('1024')).map(f => './' + f)
@@ -85,5 +108,6 @@ const worker = workerSource
   .replace('__MODEL__', kit.digest('hex').slice(0, 14))
   .replace('__VERSION__', version)
   .replace('__FILES__', JSON.stringify(offline))
+  .replace('__INTEGRITY__', JSON.stringify(integrity))
 await writeFile('dist/sw.js', worker)
 console.log('Sprig ' + version + ' · ' + offline.length + ' offline files')

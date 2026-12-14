@@ -17,7 +17,7 @@ import {
   Shovel,
   Wind,
 } from 'lucide-react'
-import { guides, plants, searchableTypes, speciesById, matchPlant } from './garden.ts'
+import { guides, searchPlants, speciesById } from './garden.ts'
 import { dueLabel, latestPlan, sortedPlants, type Plant } from './store.ts'
 import { diagnose } from './diagnose.ts'
 import { Art, asset, Logo, PageHead, Portrait, References, SearchBox, Signs, useApp } from './ui.tsx'
@@ -299,7 +299,7 @@ export function MyPlants() {
 export function CareGuide() {
   const { go } = useApp()
   const [q, setQ] = useState('')
-  const filtered = (q.trim() ? searchableTypes : plants).filter(p => matchPlant(p, q))
+  const filtered = searchPlants(q, true)
   const articles = guides.filter(g =>
     [g.title, g.subtitle, ...g.tips.flat()].join(' ').toLowerCase().includes(q.toLowerCase().trim()),
   )
@@ -404,7 +404,7 @@ export function PlantGuide({ id }: { id: string }) {
         </button>
       </div>
       <Basics id={id} />
-      <References list={[...new Set([p.source, 'water', 'light'] as const)]} />
+      <References species={p} list={[...new Set([p.source, 'water', 'light'] as const)]} />
     </div>
   )
 }

@@ -1,4 +1,5 @@
-import { extraTypes } from './identity.ts'
+import { extraTypes, decorateGuides } from './identity.ts'
+import type { PlantLabel } from './botany.ts'
 export const sources = {
   dracaena: [
     'Dracaena water and light needs',
@@ -56,6 +57,11 @@ export const sources = {
     'University of Illinois Extension',
     'https://extension.illinois.edu/houseplants/lighting',
   ],
+  mildew: [
+    'Powdery mildew on indoor plants',
+    'University of Maryland Extension',
+    'https://extension.umd.edu/resource/powdery-mildew-indoor-plants',
+  ],
   insects: [
     'Managing insects on indoor plants',
     'University of Minnesota Extension',
@@ -110,6 +116,8 @@ export interface Species {
   tip: string
   source: Source
   aliases: string
+  label?: PlantLabel
+  botanicalSource?: string
 }
 function plant(
   id: string,
@@ -366,17 +374,41 @@ export const plants: Species[] = [
     'pancake ufo coin plant',
   ),
 ]
-export const photoTypes = extraTypes(unknown)
+decorateGuides(plants)
+export const photoTypes = extraTypes()
 export const searchableTypes = [...plants, ...photoTypes]
 const directory = new Map([...searchableTypes, unknown].map(p => [p.id, p]))
 export const knownType = (id: string) => directory.has(id)
 export const speciesById = (id: string) => directory.get(id) ?? unknown
-export const matchPlant = (p: Species, search: string) =>
-  [p.name, p.latin, p.aliases, p.shape]
-    .join(' ')
+const normalize = (value: string) =>
+  value
     .toLowerCase()
-    .replace(/[-’']/g, ' ')
-    .includes(search.trim().toLowerCase().replace(/[-’']/g, ' '))
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f'’]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+function relevance(p: Species, term: string) {
+  const name = normalize(p.name),
+    latin = normalize(p.latin)
+  if (name === term || latin === term) return 0
+  if (name.startsWith(term) || latin.startsWith(term)) return 1
+  if (name.includes(term) || latin.includes(term)) return 2
+  const aliases = normalize(p.aliases)
+  if (aliases.includes(term)) return 3
+  const desc = name + ' ' + latin + ' ' + aliases + ' ' + normalize(p.shape)
+  if (term.split(' ').every(w => desc.includes(w))) return 4
+  return 5
+}
+export const matchPlant = (p: Species, search: string) => relevance(p, normalize(search)) < 5
+export function searchPlants(query: string, all = false) {
+  const q = normalize(query)
+  if (!q) return all ? [...plants, ...[...photoTypes].sort((a, b) => a.name.localeCompare(b.name))] : plants
+  return searchableTypes
+    .map(p => ({ p, score: relevance(p, q) }))
+    .filter(v => v.score < 5)
+    .sort((a, b) => a.score - b.score)
+    .map(v => v.p)
+}
 export const signs = [
   { id: 'yellow', name: 'Yellow leaves', art: 0, detail: 'Leaves are losing their green color.' },
   { id: 'brown', name: 'Brown tips', art: 1, detail: 'Edges or tips turn dry and crisp.' },
@@ -420,6 +452,15 @@ export const clues = [
   ['move', 'Recently moved or repotted'],
   ['salt', 'White crust on the pot'],
   ['draft', 'Heater or draft nearby'],
+  ['many', 'Several leaves are changing'],
+  ['young', 'New leaves are pale between green veins'],
+  ['crisp', 'Tips or margins feel crisp'],
+  ['stable', 'A dry patch that hasn’t grown'],
+  ['recent', 'Just watered, then drained'],
+  ['persistent', 'Mix stays wet for days'],
+  ['shrivel', 'Leaves are wrinkled or losing firmness'],
+  ['after', 'Still wilting after watering'],
+  ['powder', 'A new white, powdery coating'],
 ] as const
 export type Clue = (typeof clues)[number][0]
 export type Answers = {
@@ -429,6 +470,9 @@ export type Answers = {
   light: (typeof lighting)[number][0]
   drain: (typeof drainage)[number][0]
   clues: Clue[]
+  // Marks can be shown and saved without treating them as confirmed symptoms.
+  unconfirmed?: Sign[]
+  markClues?: Partial<Record<'yellow' | 'brown' | 'spots', Clue>>
 }
 export const emptyAnswers = (): Answers => ({
   species: 'other',

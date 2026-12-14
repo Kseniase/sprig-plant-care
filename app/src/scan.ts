@@ -98,13 +98,17 @@ function loadPhoto(src: string) {
     img.src = src
   })
 }
-function resized(image: HTMLImageElement, side: number) {
+function resized(image: HTMLImageElement, side: number, scale = { w: 1, h: 1 }) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = side
   const ctx = canvas.getContext('2d', { willReadFrequently: true })
   if (!ctx) throw new Error('Please try a smaller photo.')
   ctx.imageSmoothingQuality = 'high'
-  ctx.drawImage(image, 0, 0, side, side)
+  ctx.fillStyle = 'rgb(124,116,104)'
+  ctx.fillRect(0, 0, side, side)
+  const w = side * scale.w,
+    h = side * scale.h
+  ctx.drawImage(image, (side - w) / 2, (side - h) / 2, w, h)
   const pixels = ctx.getImageData(0, 0, side, side).data
   canvas.width = canvas.height = 1
   return pixels
@@ -127,6 +131,17 @@ export async function preparePhoto(source: File | string) {
   if (!res.ok || res.redirected) throw new Error('The example couldn’t be opened.')
   return compress(new File([await res.blob()], 'monstera.webp', { type: 'image/webp' }))
 }
+function modelInput(image: HTMLImageElement, scale: { w: number; h: number }) {
+  const input = resized(image, 224, scale)
+  const count = 224 * 224
+  const data = new Float32Array(3 * count)
+  for (let i = 0; i < count; i++) {
+    data[i] = (input[i * 4] / 255 - 0.485) / 0.229
+    data[i + count] = (input[i * 4 + 1] / 255 - 0.456) / 0.224
+    data[i + 2 * count] = (input[i * 4 + 2] / 255 - 0.406) / 0.225
+  }
+  return data
+}
 export async function analyzePhoto(
   photo: string,
   progress: Progress,
@@ -137,14 +152,6 @@ export async function analyzePhoto(
   const pixels = resized(image, 320)
   const issue = qualityCheck(pixels)
   if (issue) return { ok: false, reason: issue }
-  const input = resized(image, 224)
-  const data = new Float32Array(3 * 224 * 224)
-  const count = 224 * 224
-  for (let i = 0; i < count; i++) {
-    data[i] = (input[i * 4] / 255 - 0.485) / 0.229
-    data[i + count] = (input[i * 4 + 1] / 255 - 0.456) / 0.224
-    data[i + 2 * count] = (input[i * 4 + 2] / 255 - 0.406) / 0.225
-  }
   if (signal.aborted) throw new DOMException('Cancelled', 'AbortError')
   if (
     typeof WebAssembly === 'undefined' ||
@@ -159,8 +166,17 @@ export async function analyzePhoto(
       'Photo checks need Safari on iOS 16.4 or later, or a browser with WebAssembly SIMD support.',
     )
   progress('loading')
-  const scores = await recognize(data, progress, signal)
+  const scale = Math.max(image.naturalWidth, image.naturalHeight)
+  const frame = { w: image.naturalWidth / scale, h: image.naturalHeight / scale }
+  const detail = 0.875 * Math.min(frame.w, frame.h)
+  const scores = await recognize(modelInput(image, frame), progress, signal)
+  if (signal.aborted) throw new DOMException('Cancelled', 'AbortError')
+  const crop = await recognize(
+    modelInput(image, { w: frame.w / detail, h: frame.h / detail }),
+    progress,
+    signal,
+  )
   if (signal.aborted) throw new DOMException('Cancelled', 'AbortError')
   progress('mapping')
-  return describePhoto(pixels, scores)
+  return describePhoto(pixels, scores, frame, crop)
 }

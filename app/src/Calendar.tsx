@@ -439,17 +439,17 @@ export function Settings() {
           How checkups work
         </h2>
         <p>
-          Sprig looks for your plant in the photo and marks yellow areas, browning and dark spots. Tap a
-          marker to see what it means. You can correct the plant name, ignore natural markings and add details
-          like soil moisture or light to refine your plan.
+          Start with the whole plant. Tap Focus to isolate one plant, or add a close-up to see what changed on
+          a leaf. Compare the suggestions with the reference photos. Sprig uses the type you choose for the
+          care plan.
         </p>
         <p>
-          The first photo check loads the recognition model onto this device. Photos stay here. Sprig can look
-          for visible changes in the leaves. Check the soil and roots by hand.
+          Tap a pin to zoom in. Confirm new changes or ignore a familiar pattern. Check moisture and drainage
+          to narrow down the cause. The first check downloads the photo tools. Photos stay on this device.
         </p>
         <References list={Object.keys(sources) as Source[]} />
       </section>
-      <p className="signature">Sprig · Plant care · 2.0</p>
+      <p className="signature">Sprig · Plant care · 2.1</p>
       {backup && (
         <Confirm
           title="Restore this garden?"

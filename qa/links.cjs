@@ -4,7 +4,12 @@ const { execFile } = require('node:child_process')
 const run = require('node:util').promisify(execFile)
 ;(async () => {
   const { sources } = await import('../app/src/garden.ts')
-  const all = Object.entries(sources)
+  const { traits } = await import('../app/src/botany.ts')
+  const unique = new Map()
+  for (const [key, entry] of Object.entries(traits)) {
+    if (!unique.has(entry.source)) unique.set(entry.source, [key, [entry.name, entry.latin, entry.source]])
+  }
+  const all = [...Object.entries(sources), ...unique.values()]
   const links = []
   for (let i = 0; i < all.length; i += 4) {
     links.push(

@@ -40,7 +40,7 @@ struct BrowserTests {
         PlantRoutes.shared.browser = view
         bridge.load(view)
         @MainActor func waitFor(_ expression:String) async throws {
-            for _ in 0..<100 {
+            for _ in 0..<240 {
                 if let ok = try? await view.evaluateJavaScript("!!("+expression+")") as? Bool, ok { return }
                 try await Task.sleep(nanoseconds:100_000_000)
             }
@@ -56,11 +56,22 @@ struct BrowserTests {
         try await waitFor("document.querySelector('.hero-foliage').naturalWidth > 0")
         try await waitFor("document.fonts.check('500 25px Fraunces') && document.fonts.check('16px DM')")
         try await click(".sample-link")
-        try await waitFor("document.querySelector('.photo-summary') && document.body.innerText.includes('Monstera') && document.body.innerText.includes('Yellowing leaves')")
+        try await waitFor("document.querySelector('.photo-summary') && document.body.innerText.includes('Monstera') && document.body.innerText.includes('Yellow areas')")
+        try await click(".identified")
+        try await waitFor("document.querySelector('.match-row img')?.naturalWidth > 0")
+        try await click(".compare-title button")
+        try await waitFor("document.querySelector('.compare-photos figure:nth-child(2) img')?.naturalWidth > 0")
+        try await click(".match-compare .btn")
+        try await click(".check-marks .responses button:nth-child(2)")
+        try await waitFor("document.body.innerText.includes('Yellowing leaves')")
         try await click(".photo-pin")
         try await waitFor("document.querySelector('dialog .mark-notes')")
         try await click(".dialog-head .round")
         try await click(".water-choice button:nth-child(3)")
+        try await waitFor("document.body.innerText.includes('Roots may be staying too wet')")
+        try await click(".soil-details .responses button:first-child")
+        try await waitFor("document.body.innerText.includes('Check how the pot drains')")
+        try await click(".soil-details .responses button:nth-child(2)")
         try await waitFor("document.body.innerText.includes('Roots may be staying too wet')")
         try await click(".photo-save .btn")
         try await click("dialog .btn.full")

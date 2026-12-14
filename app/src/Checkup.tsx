@@ -27,6 +27,9 @@ import {
   drainage,
 } from './garden.ts'
 import { type Plant, type JournalEntry, plusDays, uid, sortEntries, validDate } from './store.ts'
+import { isSpecialist } from './identity.ts'
+import { guideFor } from './vision.ts'
+import { amend, confirmed, relevantClues, setClue } from './evidence.ts'
 import { diagnose, type Finding } from './diagnose.ts'
 import {
   Art,
@@ -44,6 +47,8 @@ export interface Draft {
   plant?: string
   answers: Answers
   photo?: string
+  contextPhoto?: string
+  confirmedPlant?: boolean
   report?: import('./vision.ts').PhotoReport
   suggestedName?: string
   origin: string
@@ -124,7 +129,10 @@ export function Observation({ answers, photo }: { answers: Answers; photo?: stri
       <dl>
         {[
           ['Plant', speciesById(answers.species).name],
-          ['Symptoms', answers.signs.map(signName).join(', ') || 'No visible change selected'],
+          ['Symptoms', confirmed(answers).map(signName).join(', ') || 'No change confirmed'],
+          ...(answers.unconfirmed?.length
+            ? [['Check in photo', answers.unconfirmed.map(signName).join(', ')]]
+            : []),
           ['Moisture', moisture.find(t => t[0] === answers.moisture)?.[1]],
           ['Drainage hole', drainage.find(t => t[0] === answers.drain)?.[1]],
           ['Light', lighting.find(t => t[0] === answers.light)?.[1]],
@@ -198,7 +206,7 @@ export function PlanView({
       </section>
       {footer}
       <Observation answers={answers} photo={photo} />
-      <References list={finding.references} />
+      <References species={speciesById(answers.species)} list={finding.references} />
     </>
   )
 }
@@ -219,10 +227,23 @@ export function SavePlan({
   const [target, setTarget] = useState(draft.plant || '')
   const existing = garden.plants.find(p => p.id === target)
   const p = speciesById(draft.answers.species)
-  const pickSpecies = (id: string) => {
+  const suggestion =
+    !draft.confirmedPlant && p.id === 'other' && draft.report?.guess
+      ? speciesById(guideFor(draft.report.guess))
+      : undefined
+  const candidate = suggestion ?? p
+  const [useCorrection, setCorrection] = useState(!!draft.confirmedPlant)
+  const pickSpecies = (id: string, corrected = useCorrection) => {
+    if (corrected) return candidate.id
     const selected = garden.plants.find(plant => plant.id === id)
     return selected && selected.species !== 'other' ? selected.species : draft.answers.species
   }
+  const conflict =
+    existing &&
+    existing.species !== 'other' &&
+    existing.species !== candidate.id &&
+    (candidate.id !== 'other' || draft.confirmedPlant)
+  const askType = suggestion && (!existing || existing.species === 'other')
   const species = pickSpecies(target)
   const adjusted = species !== draft.answers.species
   const answers = adjusted ? { ...draft.answers, species } : draft.answers
@@ -252,6 +273,7 @@ export function SavePlan({
       actions: [],
       done: adjusted ? revisedChecks : done,
       photo: draft.photo,
+      contextPhoto: draft.contextPhoto,
       report: draft.report,
       note: note.trim(),
       answers,
@@ -259,7 +281,13 @@ export function SavePlan({
     const plant: Plant = {
       id: existing?.id ?? uid(),
       created: existing?.created ?? Date.now(),
-      name: existing?.name || name.trim(),
+      name: existing
+        ? species !== existing.species &&
+          species !== 'other' &&
+          [speciesById(existing.species).name, 'My plant'].includes(existing.name)
+          ? speciesById(species).name
+          : existing.name
+        : name.trim(),
       room: existing?.room ?? room.trim(),
       species,
       due: date,
@@ -285,7 +313,8 @@ export function SavePlan({
               value={target}
               onChange={e => {
                 const id = e.target.value
-                const next = diagnose({ ...draft.answers, species: pickSpecies(id) })
+                setCorrection(false)
+                const next = diagnose({ ...draft.answers, species: pickSpecies(id, false) })
                 setRevisedChecks(
                   done.filter(key =>
                     next.steps.some(
@@ -338,6 +367,45 @@ export function SavePlan({
               />
             </label>
           </>
+        )}
+        {askType && (
+          <fieldset className="type-conflict">
+            <legend>Does this look like {suggestion.name}?</legend>
+            <button
+              aria-pressed={useCorrection}
+              onClick={() => {
+                setCorrection(true)
+                if (name === 'My plant') setName(suggestion.name)
+              }}
+            >
+              {useCorrection && <Check size={16} />}Use {suggestion.name}
+            </button>
+            <button
+              aria-pressed={!useCorrection}
+              onClick={() => {
+                setCorrection(false)
+                if (name === suggestion.name) setName('My plant')
+              }}
+            >
+              {!useCorrection && <Check size={16} />}Keep general care
+            </button>
+          </fieldset>
+        )}
+        {conflict && (
+          <fieldset className="type-conflict">
+            <legend>Which type should {existing.name} use?</legend>
+            <button aria-pressed={!useCorrection} onClick={() => setCorrection(false)}>
+              {!useCorrection && <Check size={16} />}Keep {speciesById(existing.species).name}
+            </button>
+            <button aria-pressed={useCorrection} onClick={() => setCorrection(true)}>
+              {useCorrection && <Check size={16} />}Change to {candidate.name}
+            </button>
+            <p className="helper">
+              {useCorrection
+                ? 'The new type updates the profile and this plan. Earlier checkups stay the same.'
+                : 'This plan uses the saved plant type.'}
+            </p>
+          </fieldset>
         )}
         {adjusted && (
           <div className="stack">
@@ -441,17 +509,22 @@ export function Checkup({ initial, onReset }: { initial: Draft; onReset: () => v
   const species = speciesById(a.species)
   const finding = useMemo(() => diagnose(a), [a])
   function set(part: Partial<Answers>) {
-    setDraft(d => ({ ...d, answers: { ...d.answers, ...part } }))
+    setDraft(d => ({ ...d, answers: amend(d.answers, part) }))
     setDone([])
   }
   function sign(id: Sign) {
     set({ signs: toggle(a.signs, id) })
   }
   function extra(id: Clue) {
-    set({ clues: toggle(a.clues, id) })
+    set({ clues: setClue(a.clues, id) })
   }
   function choose(id: string, p?: Plant) {
-    setDraft(d => ({ ...d, plant: p?.id, answers: { ...d.answers, species: id } }))
+    setDraft(d => ({
+      ...d,
+      plant: p?.id ?? d.plant,
+      confirmedPlant: true,
+      answers: amend(d.answers, { species: id }),
+    }))
     setDone([])
     pick(false)
   }
@@ -543,32 +616,41 @@ export function Checkup({ initial, onReset }: { initial: Draft; onReset: () => v
           <h1 id="step-title" tabIndex={-1}>
             Check the growing conditions
           </h1>
-          <p className="lead">
-            {moreInfo[species.waterGroup] ??
-              'Feel an inch or two below the surface near the edge of the pot. Then lift the pot to check its weight.'}
-          </p>
-          <Options
-            title={
-              species.waterGroup === 'bark' ? 'How does the orchid mix feel?' : 'How does the soil feel?'
-            }
-            options={moisture}
-            value={soilPicked ? a.moisture : undefined}
-            change={moisture => {
-              setSoilPicked(true)
-              set({ moisture })
-            }}
-            icons={[<SunDim />, <Leaf />, <Droplets />, <HelpCircle />]}
-          />
-          <fieldset>
-            <legend>Does the pot have drainage holes?</legend>
-            <div className="segments">
-              {drainage.map(([id, t]) => (
-                <button key={id} aria-pressed={a.drain === id} onClick={() => set({ drain: id })}>
-                  {t}
-                </button>
-              ))}
+          {isSpecialist(species.id) ? (
+            <div className="special-note">
+              <strong>{species.name} care</strong>
+              <p>{species.water}</p>
             </div>
-          </fieldset>
+          ) : (
+            <>
+              <p className="lead">
+                {moreInfo[species.waterGroup] ??
+                  'Feel an inch or two below the surface near the edge of the pot. Then lift the pot to check its weight.'}
+              </p>
+              <Options
+                title={
+                  species.waterGroup === 'bark' ? 'How does the orchid mix feel?' : 'How does the soil feel?'
+                }
+                options={moisture}
+                value={soilPicked ? a.moisture : undefined}
+                change={moisture => {
+                  setSoilPicked(true)
+                  set({ moisture })
+                }}
+                icons={[<SunDim />, <Leaf />, <Droplets />, <HelpCircle />]}
+              />
+              <fieldset>
+                <legend>Does the pot have drainage holes?</legend>
+                <div className="segments">
+                  {drainage.map(([id, t]) => (
+                    <button key={id} aria-pressed={a.drain === id} onClick={() => set({ drain: id })}>
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            </>
+          )}
           <Options
             title="How much light does it get?"
             options={lighting}
@@ -579,7 +661,7 @@ export function Checkup({ initial, onReset }: { initial: Draft; onReset: () => v
             }}
             icons={[<CloudSun />, <Sun />, <SunDim />, <HelpCircle />]}
           />
-          {(!soilPicked || !lightPicked) && (
+          {((!soilPicked && !isSpecialist(species.id)) || !lightPicked) && (
             <p className="helper">You can leave a question open if you’re unsure.</p>
           )}
         </>
@@ -596,19 +678,23 @@ export function Checkup({ initial, onReset }: { initial: Draft; onReset: () => v
             <fieldset key={title}>
               <legend>{title}</legend>
               <div className="clues panel list">
-                {clues.slice(i ? 9 : 0, i ? 12 : 9).map(([id, label]) => (
-                  <button
-                    key={id}
-                    role="checkbox"
-                    aria-checked={a.clues.includes(id)}
-                    onClick={() => extra(id)}
-                  >
-                    <span>{label}</span>
-                    <span className="checkbox">
-                      {a.clues.includes(id) && <Check strokeWidth={3} size={17} />}
-                    </span>
-                  </button>
-                ))}
+                {relevantClues(a)
+                  .filter(
+                    ([k]) => ['move', 'salt', 'draft', 'recent', 'persistent', 'after'].includes(k) === !!i,
+                  )
+                  .map(([id, label]) => (
+                    <button
+                      key={id}
+                      role="checkbox"
+                      aria-checked={a.clues.includes(id)}
+                      onClick={() => extra(id)}
+                    >
+                      <span>{label}</span>
+                      <span className="checkbox">
+                        {a.clues.includes(id) && <Check strokeWidth={3} size={17} />}
+                      </span>
+                    </button>
+                  ))}
               </div>
             </fieldset>
           ))}

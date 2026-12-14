@@ -14,10 +14,8 @@ import {
   X,
 } from 'lucide-react'
 import {
-  plants,
-  searchableTypes,
+  searchPlants,
   unknown,
-  matchPlant,
   speciesById,
   sources,
   signs,
@@ -194,6 +192,56 @@ export function SearchBox({
     </div>
   )
 }
+// Request the same complete reference file for every plant, including offline.
+let specimenFile: Promise<Record<string, string>> | undefined
+function loadSpecimens() {
+  if (!specimenFile)
+    specimenFile = new Promise<Record<string, string>>((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = asset('specimens.js')
+      script.onload = () => {
+        const bank = (window as Window & { sprigSpecimens?: Record<string, string> }).sprigSpecimens
+        script.remove()
+        if (bank) resolve(bank)
+        else reject(new Error('Reference photos unavailable'))
+      }
+      script.onerror = () => {
+        script.remove()
+        reject(new Error('Reference photos unavailable'))
+      }
+      document.head.append(script)
+    }).catch(() => {
+      specimenFile = undefined
+      return {}
+    })
+  return specimenFile
+}
+export function Specimen({
+  label,
+  alt = '',
+  fallback,
+}: {
+  label: string
+  alt?: string
+  fallback?: ReactNode
+}) {
+  const [bank, setBank] = useState<Record<string, string>>()
+  useEffect(() => {
+    let live = true
+    void loadSpecimens().then(images => {
+      if (live) setBank(images)
+    })
+    return () => {
+      live = false
+    }
+  }, [])
+  const src = bank?.[label]
+  return src ? (
+    <img src={'data:image/jpeg;base64,' + src} alt={alt} loading="lazy" decoding="async" />
+  ) : (
+    (fallback ?? <Leaf aria-hidden="true" />)
+  )
+}
 export function Art({
   species,
   photo,
@@ -207,13 +255,13 @@ export function Art({
 }) {
   const p = speciesById(species)
   return (
-    <span className={'plant-art' + (large ? ' large' : '') + (photo ? ' has-photo' : '')}>
+    <span className={'plant-art' + (large ? ' large' : '') + (photo || p.art < 0 ? ' has-photo' : '')}>
       {photo ? (
         <img alt={alt} src={photo} />
       ) : p.art >= 0 ? (
         <img alt={alt} src={asset('plant-' + p.art + '.webp')} />
       ) : (
-        <Leaf size={large ? 46 : 27} aria-hidden />
+        <Specimen label={p.label || ''} alt={alt} fallback={<Leaf size={large ? 46 : 27} aria-hidden />} />
       )}
     </span>
   )
@@ -234,7 +282,7 @@ export function SpeciesList({
   query: string
   limit?: number
 }) {
-  const results = (query.trim() ? searchableTypes : plants).filter(p => matchPlant(p, query))
+  const results = searchPlants(query)
   return (
     <div className="list species-list">
       {includeUnknown && (
@@ -309,10 +357,10 @@ export function PlantPicker({
               </button>
             ))}
           </div>
-          <h3 className="mini-head">New plant</h3>
+          <h3 className="mini-head">{active ? 'Change plant type' : 'New plant'}</h3>
         </>
       )}
-      <SpeciesList query={q} pick={p => onPick(p.id)} selected={active ? undefined : selected} />
+      <SpeciesList query={q} pick={p => onPick(p.id)} selected={selected} />
     </Dialog>
   )
 }
@@ -349,11 +397,19 @@ export function Signs({
     </div>
   )
 }
-export function References({ list }: { list: readonly Source[] }) {
+export function References({ list, species }: { list: readonly Source[]; species?: Species }) {
   return (
     <details className="references">
       <summary>Care sources</summary>
       <div className="list">
+        {species?.botanicalSource && !list.some(id => sources[id][2] === species.botanicalSource) && (
+          <a className="row" href={species.botanicalSource} target="_blank" rel="noreferrer">
+            <span className="grow">
+              <strong>{species.latin}</strong>
+              <small>{new URL(species.botanicalSource).hostname}</small>
+            </span>
+          </a>
+        )}
         {list.map(id => (
           <a key={id} href={sources[id][2]} target="_blank" rel="noreferrer" className="row">
             <span className="grow">

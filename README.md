@@ -3,17 +3,20 @@
 **Take a photo of a struggling houseplant and get a care plan.** Sprig works in a browser and as an iPhone app. Photo analysis runs on the device. No account, API key or inference server is required.
 
 <p align="center">
-  <img src="docs/images/home.png" width="30%" alt="Choose a photo or a visible symptom on the home screen">
-  <img src="docs/images/photo-check.png" width="30%" alt="Sprig marks a yellowing Monstera leaf and asks about soil moisture">
-  <img src="docs/images/care-plan.png" width="30%" alt="A care plan for wet soil recommends pausing watering and emptying the saucer">
+  <img src="docs/images/home.png" width="23%" alt="Take a photo or choose an existing one">
+  <img src="docs/images/photo-check.png" width="23%" alt="Sprig marks a yellow leaf and asks which leaves changed">
+  <img src="docs/images/matches.png" width="23%" alt="Compare the Monstera photo with a reference and check the leaf shape">
+  <img src="docs/images/care-plan.png" width="23%" alt="A care plan for wet soil recommends pausing watering and emptying the saucer">
 </p>
 
-Tap **Try sample** to see why the soil question matters. The photo stays the same as you switch between **Dry** and **Wet**. The plan changes because a yellowing leaf can have more than one cause.
+Tap **Try sample**, compare the matches and choose **Monstera**. Choose **One older leaf**, then change that answer to **Several leaves**. Try **Wet** and switch between **Just watered, then drained** and **Mix stays wet for days**. The same yellow leaf can call for different next steps.
 
-- Choose a photo or use the camera. Sprig can suggest a name from 110 plant labels.
-- Tap a marker to inspect yellowing, a brown patch or a dark spot. Ignore natural patterns and correct the plant name.
-- Add what you can feel or see in person, including moisture, light, drainage and pests.
-- Save a plan, log care, compare photos, and schedule your next check-in.
+- Start with the whole plant. Use **Focus** to frame one plant, or **Add second photo** to check a leaf up close.
+- Compare up to three suggestions side by side with your photo. Check leaf shapes and stems, search by common or scientific name, or keep general care. A guess only changes care when you accept it.
+- Tap a marker to inspect the area. Confirm a change, ignore a familiar pattern or add a symptom you noticed in person. Check moisture, light, drainage and pests.
+- Save both views, record care, compare photos over time and schedule a check-in. Correcting a plant’s type keeps its nickname and earlier entries.
+
+The guide includes 168 plant labels and a general cactus profile. The matcher combines a 110-label classifier with a library fitted on 4,943 public photos. On 41 evaluation photos of plants in the updated catalog, the correct name appeared in up to three suggestions for 38 photos, compared with 26 before. See the [evaluation](docs/evaluation.md) for single suggestions, missed cases and plants outside the catalog.
 
 ## Run it locally
 
@@ -36,7 +39,7 @@ Open [Sprig on your computer](http://127.0.0.1:4397/). The preview listens only 
 
 ## What happens to a photo?
 
-Sprig downsizes the photo and runs an ONNX model locally. It looks for foliage, estimates a plant name and finds areas that may have changed. The app combines those results with nearby colors and shapes to place the markers. A separate set of [care rules](app/src/diagnose.ts) uses your observations to suggest what to check next. The [plant guide](app/src/garden.ts) links to university extension resources.
+Sprig downsizes the photo and runs an ONNX model locally. It looks for foliage, estimates a plant name and finds areas that may have changed. The app combines those results with nearby colors and shapes to place the markers. A separate set of [care rules](app/src/diagnose.ts) uses your observations to suggest what to check next. The [plant guide](app/src/botany.ts) links to botanical profiles. Each plan links to relevant [care resources](app/src/garden.ts).
 
 Photo markers are observations. Sprig cannot measure moisture, see hidden roots or confirm a specific infection from a leaf photo. If the image is too dark, blurry or distant, the app asks for another one. You can also start with symptoms alone.
 
@@ -63,4 +66,4 @@ npm --prefix app run build
 
 ## License
 
-Sprig’s code and original artwork are available under the [Apache License 2.0](LICENSE). The bundled model, fonts, icons and runtime retain their respective licenses. See [NOTICE](NOTICE) and [third-party credits](docs/credits.md).
+Sprig’s code and original artwork are available under the [Apache License 2.0](LICENSE). The guide includes 153 CC0 photos. The model, reference data, fonts, icons and runtime retain their respective licenses. See [NOTICE](NOTICE) and [third-party credits](docs/credits.md).

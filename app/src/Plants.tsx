@@ -278,6 +278,7 @@ export function LogCare({
       actions: chosen,
       done: entry?.done || [],
       answers: entry?.answers,
+      contextPhoto: photo === entry?.photo ? entry?.contextPhoto : undefined,
       report: photo === entry?.photo ? entry?.report : undefined,
     }
     const updated = {
@@ -626,7 +627,12 @@ function SavedFinding({ plant, entry }: { plant: Plant; entry: JournalEntry }) {
     <>
       {entry.report && entry.photo && (
         <div className="saved-map">
-          <PhotoMap photo={entry.photo} report={entry.report} signs={entry.answers!.signs} />
+          <PhotoMap
+            contextPhoto={entry.contextPhoto}
+            photo={entry.photo}
+            report={entry.report}
+            signs={entry.answers!.signs}
+          />
         </div>
       )}
       <PlanView
@@ -743,7 +749,7 @@ export function PlantDetail({ plant, tab }: { plant: Plant; tab?: string }) {
       {selected === 'care' && (
         <>
           <Basics id={plant.species} />
-          <References list={[profile.source]} />
+          <References species={profile} list={[profile.source]} />
         </>
       )}
       {log && <LogCare plant={plant} onClose={() => setLog(false)} />}

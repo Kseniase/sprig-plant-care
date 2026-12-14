@@ -1,5 +1,15 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { ArrowUpRight, Camera, Images, LockKeyhole, Maximize2, ScanLine, ZoomIn, ZoomOut } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Camera,
+  Crop,
+  Images,
+  LockKeyhole,
+  Maximize2,
+  ScanLine,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react'
 import { asset, Dialog, useApp } from './ui.tsx'
 import type { Mark, PhotoReport, VisualSign } from './vision.ts'
 import type { Sign } from './garden.ts'
@@ -71,7 +81,7 @@ export function PhotoHero() {
             <br />
             with my plant?
           </h1>
-          <p>Snap a leaf to get a care plan.</p>
+          <p>Show the whole plant, then a leaf.</p>
         </div>
       </div>
       <CameraButtons pick={file => scan(file)} />
@@ -90,7 +100,13 @@ export function PhotoHero() {
 export const visualTitle: Record<VisualSign, string> = {
   yellow: 'Yellowing',
   brown: 'Brown areas',
-  spots: 'Dark spots',
+  spots: 'Leaf spots',
+}
+export function markTitle(mark: Mark) {
+  if (mark.pattern === 'pale') return 'Pale patch'
+  if (mark.pattern === 'texture') return 'Area to inspect'
+  if (mark.sign === 'spots') return 'Dark spots'
+  return visualTitle[mark.sign]
 }
 export const markDetail = (m: Mark) => {
   if (m.sign === 'yellow')
@@ -98,7 +114,13 @@ export const markDetail = (m: Mark) => {
       ? 'A large area looks yellow. If this is new, check whether it starts on the oldest leaves or affects several at once.'
       : 'This patch looks yellow. Compare it with the leaf’s usual markings, especially on a variegated plant.'
   if (m.sign === 'brown')
-    return 'This area looks brown or dry. Feel the edge. A crisp tip and a soft, spreading patch call for different care.'
+    return m.pattern === 'edge'
+      ? 'This area runs along an edge. Feel the tip to check whether it’s dry and crisp or still soft.'
+      : 'A brown patch stands out. Look at both sides and check whether the patch is spreading.'
+  if (m.pattern === 'pale')
+    return 'Compare this pale patch with the other leaves. Is there a new powdery coating, or does the same color repeat naturally?'
+  if (m.pattern === 'texture')
+    return 'The surface here looks different from the rest of the leaf. Check it in daylight for small spots or a change in texture.'
   return m.pattern === 'speckles'
     ? 'Several darker marks stand out against the leaf. Watch for new spots or wet edges.'
     : 'A darker patch stands out from the surrounding leaf. Check whether it is getting larger or feels wet.'
@@ -108,11 +130,13 @@ function MarkedImage({
   src,
   marks,
   large,
+  crop,
   onView,
 }: {
   src: string
   marks: Mark[]
   large?: boolean
+  crop?: () => void
   onView: (m?: Mark) => void
 }) {
   const [aspect, setAspect] = useState(1.4)
@@ -134,13 +158,19 @@ function MarkedImage({
             key={mark.sign}
             className={'photo-pin pin-' + mark.sign}
             onClick={() => onView(mark)}
-            aria-label={'View ' + (i + 1) + ' · ' + visualTitle[mark.sign].toLowerCase() + ' on photo'}
+            aria-label={'View ' + (i + 1) + ' · ' + markTitle(mark).toLowerCase() + ' on photo'}
             style={{ left: mark.x * 100 + '%', top: mark.y * 100 + '%' }}
           >
             <span>{i + 1}</span>
           </button>
         ))}
       </div>
+      {crop && (
+        <button className="crop-open" onClick={crop} aria-label="Focus the photo">
+          <Crop size={17} />
+          Focus
+        </button>
+      )}
       {!large && (
         <button className="zoom-shot" aria-label="Enlarge photo" onClick={() => onView()}>
           <Maximize2 size={18} />
@@ -197,11 +227,53 @@ function PhotoZoom({ src, mark, focus }: { src: string; mark?: Mark; focus: bool
 }
 export function PhotoMap({
   photo,
+  contextPhoto,
+  crop,
   report,
   signs,
   remove,
 }: {
   photo: string
+  contextPhoto?: string
+  crop?: (kind: 'whole' | 'leaf') => void
+  report: PhotoReport
+  signs: Sign[]
+  remove?: (sign: VisualSign) => void
+}) {
+  const [overview, setOverview] = useState(false)
+  const full = !!contextPhoto && overview
+  return (
+    <>
+      {contextPhoto && (
+        <div className="photo-tabs" role="group" aria-label="Photo views">
+          <button aria-pressed={!full} onClick={() => setOverview(false)}>
+            Leaf detail
+          </button>
+          <button aria-pressed={full} onClick={() => setOverview(true)}>
+            Whole plant
+          </button>
+        </div>
+      )}
+      <OnePhoto
+        key={String(full)}
+        crop={crop ? () => crop(full ? 'whole' : 'leaf') : undefined}
+        photo={full ? contextPhoto : photo}
+        report={report}
+        signs={full ? [] : signs}
+        remove={full ? undefined : remove}
+      />
+    </>
+  )
+}
+function OnePhoto({
+  photo,
+  crop,
+  report,
+  signs,
+  remove,
+}: {
+  photo: string
+  crop?: () => void
   report: PhotoReport
   signs: Sign[]
   remove?: (sign: VisualSign) => void
@@ -212,23 +284,19 @@ export function PhotoMap({
   const view = (mark?: Mark) => setOpen(mark || true)
   return (
     <>
-      <MarkedImage src={photo} marks={marks} onView={view} />
+      <MarkedImage crop={crop} src={photo} marks={marks} onView={view} />
       {marks.length > 0 && (
         <div className="map-key">
           {marks.map((m, i) => (
             <button key={m.sign} className={'key-item pin-' + m.sign} onClick={() => view(m)}>
               <span>{i + 1}</span>
-              {visualTitle[m.sign]}
+              {markTitle(m)}
             </button>
           ))}
         </div>
       )}
       {open && (
-        <Dialog
-          wide
-          title={current ? visualTitle[current.sign] : 'Plant photo'}
-          onClose={() => setOpen(undefined)}
-        >
+        <Dialog wide title={current ? markTitle(current) : 'Plant photo'} onClose={() => setOpen(undefined)}>
           <PhotoZoom src={photo} mark={current} focus={open !== true} />
           {current && (
             <div className="mark-notes">

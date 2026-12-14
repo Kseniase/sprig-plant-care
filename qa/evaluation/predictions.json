@@ -1,0 +1,1588 @@
+[
+  {
+    "sha256": "339169458058bb76ddec923d927a06742456fed1dd0b65cd555f4dcae808d5f6",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "monstera-deliciosa"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "monstera-deliciosa",
+      "matches": [
+        "monstera-deliciosa",
+        "philodendron-selloum",
+        "mini-monstera"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "685df634fa509921f236a1cdf75e6211dbc136fb1b3a01085f7071f996745a83",
+    "v2.0": {
+      "guess": "pothos-golden",
+      "matches": [
+        "pothos-golden"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "pothos-golden",
+      "matches": [
+        "pothos-golden",
+        "pilea-coin",
+        "anthurium-andraeanum"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "f7b59aa13e14c3ec58cc499acc090271c009099d63065ded59512b5d14af92cc",
+    "v2.0": {
+      "guess": "prayer-plant-maranta",
+      "matches": [
+        "prayer-plant-maranta"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "calathea",
+        "prayer-plant-maranta",
+        "aglaonema"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "472e9bd2916d146f45ed473bcd851c89018943f03c7d0dcc4d74104b7fb22345",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "peace-lily",
+        "cast-iron-plant",
+        "christmas-cactus"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "peace-lily",
+      "matches": [
+        "peace-lily",
+        "cast-iron-plant",
+        "aglaonema"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "fd06c792fc9a139c05eece44c23950f8818deaafbbbe359b3248aa6eb456f263",
+    "v2.0": {
+      "guess": "spider-plant",
+      "matches": [
+        "spider-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "spider-plant",
+      "matches": [
+        "spider-plant",
+        "lucky-bamboo",
+        "inch-oyster"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "73a1352aa5ae469bf6f242bc3a535e2e48b8df8800cf4e60a7b7bb9a9e412571",
+    "v2.0": {
+      "guess": "orchid-phalaenopsis",
+      "matches": [
+        "orchid-phalaenopsis"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "orchid-phalaenopsis",
+      "matches": [
+        "orchid-phalaenopsis",
+        "purple-orchid"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "bdb4459a39e159f5e51e4178db306be535fd9d7ab6ca9595eccfa40b914391e7",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "rubber-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "rubber-plant",
+        "aglaonema",
+        "croton"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "6a80d4c0d32d922dbb81791fcec72fb3ba7c9c70dc190e37f745df8cee2777aa",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "rubber-plant",
+        "zz-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "rubber-plant",
+      "matches": [
+        "rubber-plant",
+        "weeping-fig",
+        "zz-plant"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "35b97bb86a695cd767586af3924c72430042dc33dd01a730c4757e8a607732f7",
+    "v2.0": {
+      "guess": null,
+      "matches": [],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "ficus-ginseng",
+        "weeping-fig",
+        "rubber-plant"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "76c74ff3857cf405c5928b0b035b772927bc6fd6c5e02a8551b50b97a2df2939",
+    "v2.0": {
+      "guess": "snake-plant",
+      "matches": [
+        "snake-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "snake-plant",
+      "matches": [
+        "snake-plant"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "9df144f8d43fe086c1b9b1b919a453db28191bf67a62244102816ef00796f3cb",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "jade-plant",
+        "aeonium"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "jade-plant",
+      "matches": [
+        "jade-plant",
+        "panda-plant",
+        "echeveria"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "ce31a60d40622ce6c9605a4d73d49dceab51c5360be4f9357457240d601d69c0",
+    "v2.0": {
+      "guess": "areca-palm",
+      "matches": [
+        "areca-palm"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "areca-palm",
+      "matches": [
+        "areca-palm",
+        "parlor-palm",
+        "kentia-palm"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "65d64ec9dea212465ecddae2dd75cedc35b60ce9e89593c678f5ef3c5ddda884",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "zz-plant",
+        "philodendron-erubescens"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "zz-plant",
+        "philodendron-erubescens",
+        "pothos-golden"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "47b768dfb4fa864597afd220030dcaa6cea7b8ece350adf577a58542f8e2a2e0",
+    "v2.0": {
+      "guess": "philodendron-heartleaf",
+      "matches": [
+        "philodendron-heartleaf"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "philodendron-heartleaf",
+      "matches": [
+        "philodendron-heartleaf",
+        "pothos-golden",
+        "anthurium-andraeanum"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "428ef19f09fd1a13ee2cc9466d2c1083b8da4486974070e423c4045d1a25b5f9",
+    "v2.0": {
+      "guess": "begonia-maculata",
+      "matches": [
+        "begonia-maculata"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "begonia-flowering",
+        "begonia-maculata",
+        "orchid-phalaenopsis"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "6b50c07dc5803c041bae4a3137afcfd648bf5fc0109641d32d20c4af8d689e1d",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "syngonium-podophyllum"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "syngonium-podophyllum",
+        "avocado",
+        "schefflera"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "65818366c11b69a81aa8125829eb69e8bab141039f95541dbe005456388cd1c4",
+    "v2.0": {
+      "guess": "aloe-vera",
+      "matches": [
+        "aloe-vera"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "aloe-vera",
+      "matches": [
+        "aloe-vera",
+        "haworthia-zebra",
+        "cast-iron-plant"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "dc560db7cbd1d82a8a4b17cb984fc9fe9d6cb162ad8fe227aecf644a1a2b5ac1",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "anthurium-andraeanum"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "pilea-coin",
+      "matches": [
+        "pilea-coin",
+        "anthurium-andraeanum",
+        "philodendron-heartleaf"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "fb69456326794457e0aeae5af9abc1f3a9f1fc32928575274d536474b955c474",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "lucky-bamboo",
+        "wandering-jew-purple"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "parlor-palm",
+        "lucky-bamboo",
+        "bamboo-palm"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "ebb4af92cd756dae663fd07916c55af7e8b6df0c937fe31a8a8d0ff84d8a2afa",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "pothos-golden"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "satin-pothos",
+      "matches": [
+        "satin-pothos",
+        "pothos-golden",
+        "aglaonema"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "4ebc096b797cb414f1590d00ca2e9e4fcdd888895d760f84f8baf55fa98d9d0f",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "monstera-dubia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "mini-monstera",
+      "matches": [
+        "mini-monstera",
+        "monstera-deliciosa",
+        "monstera-adansonii"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "a8db05cef944e9a57ac8c49336ef75c24a8ef61972f6a4024a7f6b2a1f0d00b7",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "monstera-adansonii",
+        "ctenanthe"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "elephant-ear-giant",
+        "calathea",
+        "philodendron-erubescens"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "0f8c3c741831c2f6d7fadd8225c9b060eeb7cf3573905e05b99869f14e9e01d6",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "zz-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "philodendron-erubescens",
+        "syngonium-podophyllum",
+        "pilea-coin"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "e7b739bef29d3c944d0459a26ae6a016d8ead999a5358e50ed6df71e11bc43fe",
+    "v2.0": {
+      "guess": "polka-dot-plant",
+      "matches": [
+        "polka-dot-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "polka-dot-plant",
+      "matches": [
+        "polka-dot-plant",
+        "caladium",
+        "satin-pothos"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "51db3a0cb411caa7b210c297a809e672e66e2346989b103356cf31a694fea530",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "fiddle-leaf-fig"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "nerve-plant",
+        "polka-dot-plant",
+        "ctenanthe"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "b1a17cabde0fed6b68033303999423f794f61b8c2b006a93ab4268423562ea48",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "philodendron-heartleaf",
+        "hoya-carnosa"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "weeping-fig",
+      "matches": [
+        "weeping-fig",
+        "philodendron-heartleaf",
+        "creeping-fig"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "c31c2237ba8b865b2c5890c282522af23babb938d5353bfc8bb3c24627cdfa1c",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "prayer-plant-maranta",
+        "birds-nest-fern"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "prayer-plant-maranta",
+        "calathea-lancifolia",
+        "calathea"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "eb51d13d470689c9f850dedab0dbaa19f09befde2d3707ac0d39b78600d69ef0",
+    "v2.0": {
+      "guess": "chinese-fan-palm",
+      "matches": [
+        "chinese-fan-palm"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "chinese-fan-palm",
+      "matches": [
+        "chinese-fan-palm",
+        "areca-palm",
+        "kentia-palm"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "2efed99068fa0bced70bc81a53d0e601aa2d1f31fc9d7563a7e3658bfbf66663",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "umbrella-tree-dwarf",
+        "schefflera"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "umbrella-tree-dwarf",
+      "matches": [
+        "umbrella-tree-dwarf",
+        "schefflera"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "57a44bc074fe222a10c6bad0b6991212d41dd6f034c7746e6031b19a96aed02a",
+    "v2.0": {
+      "guess": "caladium",
+      "matches": [
+        "caladium"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "caladium",
+        "rex-begonia",
+        "begonia-flowering"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "ec51c74ddbb854515a1edc7987e2c0fd696dcd5e25c739e710d5a8ea382321d7",
+    "v2.0": {
+      "guess": "croton",
+      "matches": [
+        "croton"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "croton",
+      "matches": [
+        "croton",
+        "zebra-plant",
+        "calathea"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "16835295e9e4e05dea3f6d7b288c8c43ff4e5b656987818b11d4dff84744b1c5",
+    "v2.0": {
+      "guess": "boston-fern",
+      "matches": [
+        "boston-fern"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "boston-fern",
+      "matches": [
+        "boston-fern",
+        "sago-fern",
+        "maidenhair-fern"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "a63447250c2adac9fc5e1492966a0c914e93381a47ee0e378276000c75e1a259",
+    "v2.0": {
+      "guess": "haworthia-zebra",
+      "matches": [
+        "haworthia-zebra",
+        "haworthia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "haworthia-zebra",
+      "matches": [
+        "haworthia-zebra",
+        "haworthia",
+        "lace-aloe"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "81b3a17f267b1405cde09207d3a1680d88347b644773260f50fcbc34448228ab",
+    "v2.0": {
+      "guess": "christmas-cactus",
+      "matches": [
+        "christmas-cactus"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "christmas-cactus",
+      "matches": [
+        "christmas-cactus"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "d1d20a73854d18d1733997bc717cc6132ce2a0d902a5b36783dd4c801d56fbaf",
+    "v2.0": {
+      "guess": "bird-of-paradise",
+      "matches": [
+        "bird-of-paradise"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "bird-of-paradise",
+      "matches": [
+        "bird-of-paradise",
+        "stromanthe"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "363a2e3f7d8af0ff80a714a4df86fa92308c801b78b6fdab7fac87d9209eff33",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "haworthia-zebra"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "string-of-pearls",
+      "matches": [
+        "string-of-pearls",
+        "schefflera",
+        "aglaonema"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "2a0a3cd8ea7709d342a2fc0cfcc8f4983a76188de67d110a66460963fb4e4364",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "monstera-dubia",
+        "philodendron-heartleaf",
+        "creeping-fig"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "string-of-hearts",
+      "matches": [
+        "string-of-hearts",
+        "philodendron-heartleaf",
+        "monstera-dubia"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "3710e26d18ae748a69ae07b49ebc4b1f152e9776aef65937da729e30621fb62c",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "hoya-carnosa"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "burros-tail",
+      "matches": [
+        "burros-tail",
+        "hoya-carnosa",
+        "mistletoe-cactus"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "aeefacde8af7a1fb530f3908403ec4bec4ce74d5a2e9c7d1b4014de895a914b9",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "tradescantia-zebrina",
+        "philodendron-heartleaf"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "peperomia-watermelon",
+      "matches": [
+        "peperomia-watermelon",
+        "tradescantia-zebrina",
+        "philodendron-heartleaf"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "b6baf5a48ea2ce6c607edb10cde0ed74bc1e343343312141d20eb4c3664f8458",
+    "v2.0": {
+      "guess": "peperomia-obtusifolia",
+      "matches": [
+        "peperomia-obtusifolia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "peperomia-obtusifolia",
+      "matches": [
+        "peperomia-obtusifolia",
+        "jade-plant",
+        "peperomia"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "0b3de1bf64d611d743a4aa1499d072034dfcb300fc1ca44ac64d6e0773966f9e",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "prayer-plant-maranta",
+        "ctenanthe"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "calathea",
+      "matches": [
+        "calathea",
+        "prayer-plant-maranta",
+        "ctenanthe"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "35aafeee21e2221004677e0e17ccd06a902320c2d32aec281cb3ed3261813b28",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "aglaonema"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "zebra-plant",
+        "calathea",
+        "aglaonema"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "58743efcde89c326c06e05ba3ff5e18aec9bd2a004f3a73a657f6831b3a1f32f",
+    "v2.0": {
+      "guess": null,
+      "matches": [],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "philodendron-selloum",
+        "palm-bamboo",
+        "umbrella-tree-dwarf"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "db40d66422f2c4e76f6b19ad75a57533fef46e53a2e3eefcbdd9e62593e8ea5f",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "swedish-ivy",
+        "aluminum-plant",
+        "cyclamen"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "parsley",
+        "maidenhair-fern",
+        "swedish-ivy"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "887be0ff1e4aed5a8faf1a14bd18f3cb0541f1722332833bc688d409fdd6fc38",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "peace-lily"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "peace-lily",
+      "matches": [
+        "peace-lily",
+        "anthurium-andraeanum",
+        "anthurium-flamingo"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "54b632c3a62036f93d527772d279b64b2dfc21dfbece52e7eaf8f72aa0518dc8",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "aluminum-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "aluminum-plant",
+        "polka-dot-plant",
+        "dieffenbachia"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "0ed16493fd8a8b092acde2852d4ca7389c12e1dc7639ab89056644e83cd381f0",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "air-plant-tillandsia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "clivia",
+        "christmas-cactus",
+        "amaryllis"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "0eb1495b6581deabd2c960c33bd8a781042601297b45930f1dec3567ed3e3be2",
+    "v2.0": {
+      "guess": "spider-plant",
+      "matches": [
+        "spider-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "spider-plant",
+        "false-aralia",
+        "schefflera"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "38eefb939df7815acef6cecc8e9925d5e03ce09b18980489d36c4cf8437ca0c3",
+    "v2.0": {
+      "guess": "begonia-flowering",
+      "matches": [
+        "begonia-flowering",
+        "cyclamen"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "begonia-flowering",
+        "cyclamen",
+        "rex-begonia"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "44d03a8bb82facd642bcf44d413d9b547ab07163e3cef22a1b92be321feec31e",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "gasteria",
+        "peperomia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "nerve-plant",
+      "matches": [
+        "nerve-plant",
+        "aglaonema",
+        "tradescantia-zebrina"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "183f38bedfdc0d11acfdb075c919ca9000e6d65f49ca32e9bc663a560cd1d28b",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "hibiscus"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "hibiscus",
+        "christmas-cactus",
+        "stromanthe"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "f00f1db085ca86f3801ff8966667047ca52d4bb296b24aaeadc8db45e8afe987",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "gardenia",
+        "zz-plant",
+        "hibiscus"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "basil",
+        "gardenia",
+        "hibiscus"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "788096d0c8239d391cf465a6f7ec2a44604c60560b51ee46f2e725b823071b4f",
+    "v2.0": {
+      "guess": "areca-palm",
+      "matches": [
+        "areca-palm"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "areca-palm",
+      "matches": [
+        "areca-palm",
+        "majesty-palm",
+        "kentia-palm"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "873920fe444a626d3f0a53e2d249a1f166e7fb6acdef3cc7ee509325c2920905",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "dracaena-marginata"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "palm-bamboo",
+      "matches": [
+        "palm-bamboo",
+        "dracaena-marginata",
+        "spider-plant"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "9d2c89e5c78727752ef8be2574ea8e003b0587e1997595068570f230a87ff6b9",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "weeping-fig"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "weeping-fig",
+        "elephant-bush",
+        "zz-plant"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "3774f33f82c4457124ae2f89a8ec2a02cc0b588945d046607ae870840a773c78",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "philodendron-heartleaf",
+        "colocasia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "xanthosoma",
+        "colocasia",
+        "caladium"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "9b6a57db8ef2cbff8e1262a6bc9b59f16720aafdc3fa313bf7ba41855204deda",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "stromanthe"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "lucky-bamboo",
+        "stromanthe",
+        "monstera-adansonii"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "bcfcf80fb6a7cad48b9dd711c0ebfe64bc9b822844808f755230989eeab57a51",
+    "v2.0": {
+      "guess": "asparagus-fern",
+      "matches": [
+        "asparagus-fern"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "asparagus-fern",
+      "matches": [
+        "asparagus-fern",
+        "parsley",
+        "sago-fern"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "0fe8c3a1c3da3a8d155732259a8538a2c0559545266d6c2d4bf826715b0ea243",
+    "v2.0": {
+      "guess": "fiddle-leaf-fig",
+      "matches": [
+        "fiddle-leaf-fig"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "fiddle-leaf-fig",
+        "avocado",
+        "kalanchoe"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "f712a658dadade4a75c87f1c12c9496180b98729f91baf9d2fc2053a6202921d",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "echeveria",
+        "jade-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "echeveria",
+        "panda-plant",
+        "jade-plant"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "7998837f173cdfb63dd185240885582dce81530f773c55e290e1497fc2e931d3",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "aeonium",
+        "jade-plant"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "aeonium",
+        "echeveria",
+        "flapjack"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "975fa395ee21f017d44523a519620e0d27a8dbed7dd9f20e3c78fefb259bbfc7",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "haworthia-zebra"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "golden-barrel-cactus",
+        "haworthia-zebra",
+        "chrysanthemum-pot"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "2d1d1848de2bf41bc6f0a2ad2fefec24ce8858a7d2bb1251cdc78d6f93e5cc50",
+    "v2.0": {
+      "guess": "bunny-ears-cactus",
+      "matches": [
+        "bunny-ears-cactus",
+        "golden-barrel-cactus"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "golden-barrel-cactus",
+        "bunny-ears-cactus",
+        "prickly-pear"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "616f124596600471c89e4dd83a9005f7ba7b259fe4618be68b3bbba5c2e3a15b",
+    "v2.0": {
+      "guess": null,
+      "matches": [],
+      "retake": true
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [],
+      "retake": true
+    }
+  },
+  {
+    "sha256": "73f84db2834975de38c76f26bbadddd1e602602c221d52c62da0b33350a31c0a",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "orchid-phalaenopsis"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": "orchid-phalaenopsis",
+      "matches": [
+        "orchid-phalaenopsis",
+        "purple-orchid",
+        "gasteria"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "cecbe4a794da53e31ba322482d1f83037dac84c3c19ab0ff19d397c223970f77",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "chinese-evergreen-red",
+        "stromanthe"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "stromanthe",
+        "umbrella-tree-dwarf",
+        "aglaonema"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "df109f5e5dae0b6d04332a348f62e9b56f1966530f007bdb804c9a103b02ddf0",
+    "v2.0": {
+      "guess": null,
+      "matches": [],
+      "retake": true
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [],
+      "retake": true
+    }
+  },
+  {
+    "sha256": "32df6153090245c613592242220f068e6cea50a25c55841e10fab4eff44736e1",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "english-ivy"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "basil",
+        "chrysanthemum-pot",
+        "mint"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "ff233185b3ca73b0a3523bfa9af39712ddd5bc63d89645fd6f756f71b51a399f",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "calathea",
+        "swedish-ivy",
+        "stromanthe"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "swedish-ivy",
+        "mint",
+        "lily-of-the-valley"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "6b2358f125112ac0a97c25809ba5c643210db5af20cbd9e3bfc5c60a5b950727",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "anthurium-andraeanum"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "rex-begonia",
+        "xanthosoma",
+        "cyclamen"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "31097d9ab78a50377835224a265285f71b827db7a71dc9b9fdba2ca12cbc8509",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "colocasia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "colocasia",
+        "english-ivy",
+        "begonia-maculata"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "e54d0da831ed42ca465969a0b7a5d54ee4c3fb181e78aef8578e8200abb4d2df",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "english-ivy",
+        "fiddle-leaf-fig"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "english-ivy",
+        "syngonium-podophyllum",
+        "fiddle-leaf-fig"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "17fd4618e36cf063633ee0c581912e60ea9f2fe322e0ec1a15062fd9fed000a2",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "ficus-ginseng"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "ficus-ginseng",
+        "gardenia",
+        "croton"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "8bbd8ef3ab7daf35418c5827692d1724e3709cb8249c5844695466f0661ba40c",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "monstera-dubia",
+        "caladium"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "369ccf59bccf97bf422ecbd210d40e58e66c1858ba7fd2e786372c1eff2a664e",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "poinsettia"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "65c0ac5b8d7326b798c2f7df49167202fcb1cd7eff41a0690cf289468196a399",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "streptocarpus",
+        "hyacinth"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "lavender",
+        "mint",
+        "streptocarpus"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "b13a4879359915c7e5834492939ebd779571ba787fdb267abdaf22e5145847c1",
+    "v2.0": {
+      "guess": null,
+      "matches": [],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "clivia",
+        "hyacinth",
+        "streptocarpus"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "b963b95e332417484c8d759568270de84211aa7a0ebd4abe9d65dd41a8a77ee0",
+    "v2.0": {
+      "guess": "chrysanthemum-pot",
+      "matches": [
+        "chrysanthemum-pot",
+        "geranium"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "parsley",
+        "chrysanthemum-pot",
+        "geranium"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "b49d3e493ae4163b3898c35e4cc2ca7c9eab41a7ae39c212300a90103decdf69",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "peperomia",
+        "mint"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "peperomia",
+        "mint",
+        "swedish-ivy"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "5dd750642bed1b83dab53c8bfbf0112a1f55434348b1a4a28794f8f21f490189",
+    "v2.0": {
+      "guess": null,
+      "matches": [],
+      "retake": true
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [],
+      "retake": true
+    }
+  },
+  {
+    "sha256": "94409ff6eb088efae0ff6c10a38fdb3e10396dfbf932bc1667872f24d35e44a8",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "english-ivy"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "0164cd13d61c620f510bd67a548b99a1510ce28d0c54e9b23589a0e0492d2245",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "christmas-cactus"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "christmas-cactus",
+        "amaryllis",
+        "money-tree"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "ec69a27d868d915f54c6ad150ec6be5658f8838b6ba038419e848aeff0173f35",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "stromanthe"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "bird-of-paradise",
+        "bromeliad-guzmania",
+        "stromanthe"
+      ],
+      "retake": false
+    }
+  },
+  {
+    "sha256": "c0452bdffd39cdec2e8e74f589cc76a65f06f8d4b620d5404622b83d5a15b04a",
+    "v2.0": {
+      "guess": null,
+      "matches": [
+        "stromanthe"
+      ],
+      "retake": false
+    },
+    "v2.1": {
+      "guess": null,
+      "matches": [
+        "stromanthe",
+        "bromeliad-guzmania",
+        "bird-of-paradise"
+      ],
+      "retake": false
+    }
+  }
+]

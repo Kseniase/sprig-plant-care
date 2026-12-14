@@ -1,20 +1,23 @@
-# How Sprig reads a leaf photo
+# How Sprig reads a plant photo
 
-The browser and the Swift app use the same [ONNX graph](../app/public/vision/sprig.onnx). A browser worker runs it through ONNX Runtime Web with single-threaded WebAssembly SIMD. The iPhone bundle loads the same weights from its resources.
+The browser and Swift app run the same [ONNX graph](../app/public/vision/sprig.onnx). In the browser, a worker runs ONNX Runtime Web using single-threaded WebAssembly SIMD. The iPhone bundle loads the same weights locally.
 
 ## From pixels to a care plan
 
-1. [Photo preparation](../app/src/photo.ts) creates a JPEG up to 1,280 pixels on the long edge. The [scan pipeline](../app/src/scan.ts) checks size, brightness, contrast and sharpness. It keeps a 320 × 320 image for locating marks and sends a normalized 224 × 224 RGB image to the model.
-2. A shared DINOv2 ViT-S/14 backbone supplies three outputs. The name classifier scores [110 labels](../app/src/labels.ts). The scene classifier assigns 150 category scores to each of 256 patches. A small logistic classifier estimates visible damage in each patch.
-3. [Photo interpretation](../app/src/vision.ts) combines the leaf mask and damage estimates with neighboring colors and shapes. It reports up to one representative area per visible sign. Coordinates are fractions of the original image dimensions. A numbered pin identifies an area to inspect.
-4. Plant labels with the same common name are grouped. A suggested name needs a grouped score of at least 0.42 and a lead of at least 0.12 over the next group. These are selection thresholds. Scores do not represent the probability of a correct diagnosis.
-5. The [care engine](../app/src/diagnose.ts) uses the confirmed plant, selected signs and growing conditions. It ranks likely causes, chooses compatible actions and suggests a follow-up. The user can correct the name and signs or save an unmarked photo for comparison.
+1. [Photo preparation](../app/src/photo.ts) creates a JPEG up to 1,280 pixels on the long edge. The [scan pipeline](../app/src/scan.ts) checks size, brightness, contrast and sharpness. It retains a 320 × 320 view to locate changes and sends two normalized 224 × 224 RGB views to the model. One contains the full frame with padding. The other centers a square spanning 87.5% of the shorter edge.
+2. A shared DINOv2 ViT-S/14 backbone supplies six outputs. Verdant scores 110 plant labels. The scene head scores 150 categories over 256 patches. A logistic classifier estimates visible damage per patch. Three reference outputs provide class similarities, a learned ranking and neighbor votes.
+3. The [matcher](../app/src/match.ts) combines the original scores with the reference results, pools two pairs of aliases and checks that the views agree. It considers the absolute strength of the match, the margin over the runner-up and how much tissue looks damaged. The scores rank candidates. Sprig shows up to three suggestions and waits for confirmation before applying plant-specific guidance.
+4. The [marker rules](../app/src/vision.ts) map both patch grids back to image coordinates. They combine nearby colors, texture and shapes with scene and damage scores, discounting repeated leaf patterns, flowers and containers. Each visible sign gets at most one representative pin. The app asks whether it is a new change.
+5. With two photographs the [comparison](../app/src/match.ts) gives the whole plant priority for the name and keeps each pin on the close-up. Clear disagreement suppresses the single suggestion. A manual selection stays in force.
+6. The [care engine](../app/src/diagnose.ts) uses [confirmed changes](../app/src/evidence.ts), plant type and growing conditions. A checkup can also record a baseline with no changes. See the [evaluation](evaluation.md) for separate tests of names, markers and care logic.
 
-Leaf patterns, shadows, bright reflections, background objects and older growth can resemble damage. Unknown varieties may resemble one of the listed plants. The app uses separate questions for conditions that a photo cannot show.
+## Plant coverage
 
-## Export the model
+The [directory](../app/src/botany.ts) contains 168 labels, including broader groups and aliases. The reference matcher has 4,943 public photographs for 155 labels, including 49 outside the original 110. Some guide entries are available only through search. The [guide index](../app/specimens/index.json) maps 153 labels to bundled CC0 reference photos. Builds verify their checksums and licenses against the [attribution manifest](../app/public/licenses/references.csv).
 
-The repository ships the model once, in `app/public/vision/`. It is included in both release builds. Normal development requires only Node.js. To regenerate the graph, use Python 3.12 in an isolated environment. From the repository root on macOS or Linux, run the following.
+## Export the graph
+
+Normal app development requires only Node.js. To regenerate the graph, use Python 3.12 in an isolated environment. From the repository root on macOS or Linux, run the following.
 
 ```sh
 cd app
@@ -24,13 +27,26 @@ python -m pip install -r scripts/requirements-vision.txt
 python scripts/build-vision.py .model-cache
 ```
 
-The [export script](../app/scripts/build-vision.py) downloads the pinned Verdant model, label configuration and DINOv2 segmentation head. It verifies their SHA-256 digests, fuses the normalization and linear layers, attaches the [damage classifier](../app/scripts/spot-probe.json) and validates the resulting graph. See the [model attribution](../app/public/licenses/vision.txt) for the original files and changes.
+The [exporter](../app/scripts/build-vision.py) downloads a pinned Verdant graph, label configuration and DINOv2 segmentation head. It verifies the upstream SHA-256 digests, fuses normalization and linear layers, attaches both fitted classifiers and the compressed reference index, then validates the graph. The [model notice](../app/public/licenses/vision.txt) lists the revisions and modifications.
 
-The exported graph for version 2.0.0 has SHA-256 digest `7a9b0a3c2be28f9003fb96a69c3103bf68fc74b402669786cebc615599fb681c`.
+| Version 2.1.0 file | SHA-256 |
+| --- | --- |
+| `public/vision/sprig.onnx` | `673647afd43536f2b578ca2126ee575a34af999bd0cd5c9f3b2ff752f99fcdb8` |
+| `scripts/reference-head.npz` | `661fa72b8857e2161eec7047da33263779d13486c827617f2b603d12bb138ca2` |
+
+## Refit the reference matcher
+
+After the initial export, run these commands in `app/`. The optional download retrieves the public small JPEGs in the manifest. Omit `--download` to use an existing cache. The script checks the image hash before use.
+
+```sh
+python scripts/train-reference.py .model-cache --download
+python scripts/build-vision.py .model-cache
+npm run build
+```
+
+The [fitting script](../app/scripts/train-reference.py) averages two views for each observation. It centers and normalizes 768-dimensional descriptors, then fits weighted class prototypes and a ridge regression. A 128-dimensional projection and signed 8-bit index store examples of individual plants. Per-image weights reduce the influence of outliers and compensate for uneven class counts. The full image collection stays in the local training cache.
 
 ## Refit the damage classifier
-
-After the first export, the following commands also download the annotated image dataset and compute patch features locally.
 
 ```sh
 python scripts/train-spots.py .model-cache
@@ -38,4 +54,4 @@ python scripts/build-vision.py .model-cache
 npm run build
 ```
 
-The [training script](../app/scripts/train-spots.py) splits 588 image and mask pairs by image hash. This keeps patches from each photo together. The original run used 472 images for training and 116 for evaluation. It fits a logistic regression on unambiguous patches and prints patch-level metrics on the held-out images. Those metrics describe the damage classifier alone. They do not measure identification or care-plan accuracy. Reference images and training data are omitted from the application and repository.
+The [training script](../app/scripts/train-spots.py) splits 588 annotated image and mask pairs by image hash, keeping every patch of a photo together. It fits a logistic regression on unambiguous patches from 472 images and measures patch-level performance using the remaining 116. [Marker evaluation](evaluation.md) checks where Sprig places the pins after mapping and filtering.
