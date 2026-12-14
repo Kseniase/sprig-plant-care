@@ -1,5 +1,6 @@
 const { webkit, chromium, devices } = require('playwright')
 const fs = require('node:fs')
+const { visibleAssets } = require('./ready.cjs')
 fs.mkdirSync('screens', { recursive: true })
 ;(async () => {
   for (const [browser, width, height, mobile, tag] of [
@@ -23,10 +24,7 @@ fs.mkdirSync('screens', { recursive: true })
       })
       await page.goto(process.env.SPRIG_URL || 'http://127.0.0.1:4397/', { waitUntil: 'load' })
       await page.waitForSelector('.hero-shot')
-      await page.evaluate(async () => {
-        await document.fonts.ready
-        await Promise.all([...document.images].map(img => img.decode().catch(() => {})))
-      })
+      await visibleAssets(page)
       await page.screenshot({ path: 'screens/' + tag + '.png' })
       const report = await page.evaluate(() => ({
         width: document.documentElement.scrollWidth,

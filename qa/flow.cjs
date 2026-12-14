@@ -3,6 +3,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
 const { solidImage } = require('./fixture.cjs')
+const { visibleAssets } = require('./ready.cjs')
 const { AxeBuilder } = require('@axe-core/playwright')
 const url = process.env.SPRIG_URL || 'http://127.0.0.1:4397/'
 const folder = path.resolve('screens')
@@ -35,8 +36,7 @@ async function run(kind, device = 'phone') {
         },
       })
     })
-  else
-    await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }))
+  else await page.addInitScript(() => Object.defineProperty(navigator, 'canShare', { value: () => false }))
   const getFile = async (button, suffix) => {
     if (!sharing) {
       const [f] = await Promise.all([page.waitForEvent('download'), press(button)])
@@ -69,10 +69,7 @@ async function run(kind, device = 'phone') {
   })
   const snap = async (label, fullPage = false) => {
     last = label
-    await page.evaluate(async () => {
-      await document.fonts.ready
-      await Promise.all([...document.images].map(i => i.decode().catch(() => {})))
-    })
+    await visibleAssets(page)
     await page.waitForTimeout(125)
     await page.screenshot({
       path: path.join(folder, tag + '-' + label + '.png'),
@@ -191,10 +188,14 @@ async function run(kind, device = 'phone') {
     await press('Next month')
     await press('Previous month')
     await press('Today')
-    await see('Care logged').catch(() => {})
+    await page.getByRole('heading', { name: 'Care logged', exact: true }).waitFor()
     await press('Show all')
     await press('Guide')
     await snap('guide')
+    const lastReference = page.locator('.library img[loading="lazy"]').last()
+    await lastReference.scrollIntoViewIfNeeded()
+    await visibleAssets(page)
+    assert(await lastReference.evaluate(image => image.naturalWidth > 0))
     await page.getByRole('searchbox').fill('orchid')
     await press(/Moth orchid/)
     await snap('orchid')

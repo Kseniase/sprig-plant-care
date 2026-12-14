@@ -4,6 +4,7 @@ const fs = require('node:fs/promises')
 const assert = require('node:assert/strict')
 const path = require('node:path')
 const { solidImage } = require('./fixture.cjs')
+const { visibleAssets } = require('./ready.cjs')
 const url = process.env.SPRIG_URL || 'http://127.0.0.1:4397/'
 async function test(kind, desktop = false) {
   const browser = await kind.launch()
@@ -27,10 +28,7 @@ async function test(kind, desktop = false) {
   const p = n => page.getByRole('button', { name: n, exact: typeof n === 'string' })
   const click = async n => p(n).first().click()
   const snap = async (label, axe = true) => {
-    await page.evaluate(async () => {
-      await document.fonts.ready
-      await Promise.all(Array.from(document.images, img => img.decode().catch(() => {})))
-    })
+    await visibleAssets(page)
     await page.waitForTimeout(230)
     assert(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
